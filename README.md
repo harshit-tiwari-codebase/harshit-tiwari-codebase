@@ -9,7 +9,7 @@
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://harshit-tiwari-gamma.vercel.app"><b>Portfolio</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="mailto:[ADD: Email Address]"><b>Email</b></a>
+  <a href="mailto:harshit20112005@gmail.com"><b>Email</b></a>
 </p>
 
 <img src="assets/profile-header.svg" alt="Academic standing: B.Tech CSIT 2024–present, CGPA 9.3/10 at IPS IES Academy, Madhya Pradesh India, focusing on Backend and Distributed Systems" width="100%">
@@ -30,6 +30,7 @@ Currently pursuing a **B.Tech in Computer Science & Information Technology (CSIT
 
 My engineering work centers on what happens behind the user interface: database schema modeling, memory-tier caching, stateless authentication, and offloading heavy compute from synchronous HTTP request lifecycles.
 
+- **Argus** tackles system throughput and concurrency: enforcing thread-safe, atomic token-bucket rate limiting using Redis Lua scripts with asynchronous telemetry.
 - **VerifAI** represents my focus on distributed workflows: user-submitted source code is ingested via REST endpoints, queued through BullMQ with Redis, executed within an isolated Judge0 execution sandbox, and reviewed via local Ollama models (such as Llama 3 / Mistral) for structural quality and algorithmic efficiency.
 - **Pixlify** tackles full-stack social engineering: multi-entity relational patterns modeled in MongoDB, dynamic activity feed generation, media pipeline processing with ImageKit, and Redis query caching.
 - **TraceMail** (currently in active development) tackles security forensics: parsing hop-by-hop SMTP relay headers and validating cryptographic email signatures (SPF, DKIM, DMARC) to detect spoofing threats.
@@ -93,7 +94,9 @@ I treat Data Structures and Algorithms as foundational tools for systems program
   <a href="https://github.com/harshit-tiwari-codebase/macos-dev-portfolio">
     <img src="assets/macos-portfolio.svg" alt="macOS Portfolio Project Card" width="32%">
   </a>
-  <img src="assets/weather-app.svg" alt="Weather App Project Card" width="32%">
+  <a href="https://github.com/harshit-tiwari-codebase/Argus">
+    <img src="assets/argus.svg" alt="Argus Project Card" width="32%">
+  </a>
 </div>
 
 ### Technical Deep Dives
@@ -106,7 +109,7 @@ I treat Data Structures and Algorithms as foundational tools for systems program
 | **[TraceMail](https://github.com/harshit-tiwari-codebase/TraceMail-)** *(In Active Dev)* | Email spoofing detection and forensic mail header analysis | React, TypeScript, Node.js, Express, Python, Redis | Hop-by-hop relay header parsing, cryptographic signature verification (SPF, DKIM, DMARC), SHA-256 evidence integrity | [GitHub](https://github.com/harshit-tiwari-codebase/TraceMail-) · [Live App](https://trace-mail-seven.vercel.app) |
 | **[Emotify](https://github.com/harshit-tiwari-codebase/emotify)** | Real-time emotion detection mapping facial expressions to audio playlists | React, Node.js, Express, MongoDB, MediaPipe, Google Generative AI | Client-side facial landmark tracking without raw video transmission, generative AI semantic genre mapping | [GitHub](https://github.com/harshit-tiwari-codebase/emotify) |
 | **[macOS Portfolio](https://github.com/harshit-tiwari-codebase/macos-dev-portfolio)** | Desktop-grade portfolio environment simulating an operating system interface | React, Tailwind CSS, Framer Motion | Dynamic window management, draggable UI controls, embedded terminal emulator, markdown note viewer | [GitHub](https://github.com/harshit-tiwari-codebase/macos-dev-portfolio) |
-| **Weather App** | Meteorological forecasting interface consuming multi-point weather data | React, Tailwind CSS, REST APIs | Asynchronous API fetching, coordinate query caching, responsive temperature visualization | Personal Project |
+| **[Argus](https://github.com/harshit-tiwari-codebase/Argus)** | Thread-safe API rate limiting & incident observability | Fastify, TypeScript, Redis, Lua, Docker | Sub-5ms reverse proxy routing, atomic Redis Lua token bucket, async telemetry pipeline | [GitHub](https://github.com/harshit-tiwari-codebase/Argus) |
 
 ---
 
