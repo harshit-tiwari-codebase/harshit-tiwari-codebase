@@ -1,42 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="280" height="240" viewBox="0 0 280 240" role="img" aria-labelledby="arg-t arg-d">
-  <title id="arg-t">Argus API Gateway</title>
-  <desc id="arg-d">AI-native reverse proxy with atomic token-bucket rate limiting and async telemetry.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="435" height="350" viewBox="0 0 435 350" role="img" aria-labelledby="arg-t arg-d">
+  <title id="arg-t">Argus - AI-Native API Gateway</title>
+  <desc id="arg-d">High-throughput reverse proxy with zero-race-condition rate limiting via Redis Lua and AI observability.</desc>
   <defs>
     <style>
-      .badge { fill: #8B5CF6; fill-opacity: 0.14; stroke: #8B5CF6; stroke-opacity: 0.5; stroke-width: 1; rx: 5px; }
-      .badge-txt { font-size: 10.5px; font-weight: 500; fill: #FAFAFA; text-anchor: middle; dominant-baseline: middle; }
+      .badge { fill: #10B981; fill-opacity: 0.14; stroke: #10B981; stroke-opacity: 0.5; stroke-width: 1; rx: 5px; }
+      .badge-txt { font-size: 11px; font-weight: 500; fill: #FAFAFA; text-anchor: middle; dominant-baseline: middle; }
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="279" height="239" rx="10" fill="#18181B" stroke="#27272A" />
+  <rect x="0.5" y="0.5" width="434" height="349" rx="10" fill="#18181B" stroke="#27272A" />
 
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
-    <!-- Icon Indicator -->
-    <circle cx="28" cy="28" r="8" fill="#10B981" fill-opacity="0.2" stroke="#10B981" />
-    <circle cx="28" cy="28" r="3" fill="#10B981" />
+    <!-- Top Indicator -->
+    <rect x="22" y="24" width="3" height="20" rx="1.5" fill="#10B981" />
+    <text x="32" y="39" font-size="18" font-weight="700" fill="#FAFAFA">Argus</text>
+    <rect x="96" y="24" width="96" height="18" rx="9" fill="#27272A" />
+    <text x="144" y="36.5" font-size="10" font-weight="600" fill="#34D399" text-anchor="middle">IN ACTIVE DEV</text>
+    <text x="22" y="62" font-size="12" font-weight="500" fill="#34D399">AI-Native API Gateway &amp; Reverse Proxy</text>
 
-    <text x="20" y="60" font-size="16" font-weight="700" fill="#FAFAFA">Argus Gateway</text>
-    <text x="20" y="78" font-size="11.5" font-weight="500" fill="#34D399">AI-Native Reverse Proxy</text>
+    <!-- One-line Problem/Value -->
+    <text x="22" y="88" font-size="13" fill="#A1A1AA">High-throughput reverse proxy enforcing atomic token-bucket</text>
+    <text x="22" y="106" font-size="13" fill="#A1A1AA">rate limits via Redis Lua and automated incident telemetry.</text>
 
-    <text x="20" y="104" font-size="12" fill="#A1A1AA">Atomic token-bucket rate limiting,</text>
-    <text x="20" y="120" font-size="12" fill="#A1A1AA">thread-safe Redis Lua scripting,</text>
-    <text x="20" y="136" font-size="12" fill="#A1A1AA">and Gemini incident diagnostics.</text>
+    <!-- Tech Stack Row 1 -->
+    <g transform="translate(22, 122)">
+      <rect x="0" y="0" width="58" height="22" class="badge" />
+      <text x="29" y="11" class="badge-txt">Fastify</text>
 
-    <!-- Badges -->
-    <g transform="translate(20, 150)">
-      <rect x="0" y="0" width="54" height="20" class="badge" />
-      <text x="27" y="10" class="badge-txt">Fastify</text>
+      <rect x="64" y="0" width="80" height="22" class="badge" />
+      <text x="104" y="11" class="badge-txt">TypeScript</text>
 
-      <rect x="60" y="0" width="76" height="20" class="badge" />
-      <text x="98" y="10" class="badge-txt">Redis + Lua</text>
+      <rect x="150" y="0" width="50" height="22" class="badge" />
+      <text x="175" y="11" class="badge-txt">Redis</text>
 
-      <rect x="142" y="0" width="56" height="20" class="badge" />
-      <text x="170" y="10" class="badge-txt">Docker</text>
+      <rect x="206" y="0" width="46" height="22" class="badge" />
+      <text x="229" y="11" class="badge-txt">Lua</text>
+
+      <rect x="258" y="0" width="56" height="22" class="badge" />
+      <text x="286" y="11" class="badge-txt">Docker</text>
+
+      <rect x="320" y="0" width="58" height="22" class="badge" />
+      <text x="349" y="11" class="badge-txt">Gemini</text>
     </g>
 
-    <line x1="20" y1="184" x2="260" y2="184" stroke="#27272A" stroke-width="1" />
+    <line x1="22" y1="184" x2="412" y2="184" stroke="#27272A" stroke-width="1" />
 
-    <text x="20" y="208" font-size="11" fill="#FAFAFA">Zero-race condition rate limiting</text>
-    <text x="20" y="226" font-size="10" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" fill="#71717A">Systems &amp; Telemetry</text>
+    <!-- Engineering Highlights -->
+    <g transform="translate(22, 196)">
+      <circle cx="5" cy="11" r="2.5" fill="#10B981" />
+      <text x="16" y="15" font-size="12.5" fill="#FAFAFA">Zero race conditions via atomic Redis Lua token-bucket algorithm</text>
+
+      <circle cx="5" cy="34" r="2.5" fill="#10B981" />
+      <text x="16" y="38" font-size="12.5" fill="#FAFAFA">Sub-5ms routing overhead built on asynchronous Fastify core</text>
+
+      <circle cx="5" cy="57" r="2.5" fill="#10B981" />
+      <text x="16" y="61" font-size="12.5" fill="#FAFAFA">Decoupled non-blocking telemetry stream for live traffic observability</text>
+
+      <circle cx="5" cy="80" r="2.5" fill="#10B981" />
+      <text x="16" y="84" font-size="12.5" fill="#FAFAFA">Natural language AI incident diagnostics explaining 429/5xx surges</text>
+    </g>
+
+    <text x="22" y="328" font-size="11" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" fill="#71717A">github.com/harshit-tiwari-codebase/Argus</text>
   </g>
 </svg>
