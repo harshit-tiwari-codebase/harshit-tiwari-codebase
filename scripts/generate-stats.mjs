@@ -1,240 +1,386 @@
-// Generates assets/github-stats.svg, assets/languages.svg and assets/contributions.svg
-// from REAL GitHub data. It never invents numbers: if no data source works,
-// it exits with an error and leaves the existing SVGs untouched.
-//
-// Source order:
-//   1. GraphQL API (needs a token; includes private contributions if the token is a PAT)
-//   2. Public fallback: REST API (repos + languages) + the public contribution calendar page
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const LOGIN = process.env.GH_LOGIN || "harshit-tiwari-codebase";
 const OUT = process.env.OUT_DIR || "assets";
 const TOKEN = process.env.GITHUB_TOKEN || "";
-const UA = { "User-Agent": "profile-stats" };
-const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
-const C = { bg: "#18181B", border: "#27272A", acc: "#8B5CF6", acc2: "#A78BFA", txt: "#FAFAFA", mut: "#A1A1AA" };
-const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const fmt = (n) => Number(n).toLocaleString("en-US");
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const UA = { "User-Agent": "github-profile-stats", "Accept-Language": "en-US" };
+const COLORS = {
+  bg: "#09090B",
+  panel: "#18181B",
+  border: "#27272A",
+  accent: "#8B5CF6",
+  accentLight: "#A78BFA",
+  text: "#FAFAFA",
+  muted: "#A1A1AA",
+  palette: ["#8B5CF6", "#A78BFA", "#C4B5FD", "#7C3AED", "#6D28D9", "#52525B", "#3F3F46"],
+};
+const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const number = (value) => Number(value).toLocaleString("en-US");
+const escape = (value) => String(value)
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;")
+  .replace(/'/g, "&apos;");
+const updated = () => new Date().toISOString().slice(0, 10);
 
-const QUERY = `query($login:String!){
+const GRAPHQL_QUERY = `query($login:String!,$after:String){
   user(login:$login){
-    followers{ totalCount }
-    repositories(first:100, ownerAffiliations:OWNER, isFork:false, privacy:PUBLIC){
-      totalCount
-      nodes{ stargazerCount languages(first:10, orderBy:{field:SIZE,direction:DESC}){ edges{ size node{ name } } } }
-    }
-    pullRequests{ totalCount }
+    followers{totalCount}
     contributionsCollection{
       totalCommitContributions
-      contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount } } }
+      contributionCalendar{
+        totalContributions
+        weeks{contributionDays{date contributionCount}}
+      }
+    }
+    repositories(first:25,after:$after,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){
+      totalCount
+      pageInfo{hasNextPage endCursor}
+      nodes{
+        stargazerCount
+        languages(first:100,orderBy:{field:SIZE,direction:DESC}){
+          edges{size node{name}}
+          pageInfo{hasNextPage}
+        }
+      }
     }
   }
 }`;
 
-async function getJson(url, headers = {}) {
-  const res = await fetch(url, { headers: { ...UA, Accept: "application/vnd.github+json", ...headers } });
-  if (!res.ok) throw new Error(`${url} -> HTTP ${res.status}`);
-  return res.json();
+async function requestJson(url, headers = {}) {
+  const response = await fetch(url, {
+    headers: {
+      ...UA,
+      Accept: "application/vnd.github+json",
+      ...headers,
+    },
+  });
+  if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
+  return response.json();
 }
 
-// ---------- Source 1: GraphQL ----------
-async function viaGraphQL() {
-  if (!TOKEN) throw new Error("no token");
-  const res = await fetch("https://api.github.com/graphql", {
+async function requestGraphQL(after) {
+  const response = await fetch("https://api.github.com/graphql", {
     method: "POST",
-    headers: { ...UA, Authorization: `Bearer ${TOKEN}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ query: QUERY, variables: { login: LOGIN } }),
+    headers: {
+      ...UA,
+      Authorization: `Bearer ${TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      query: GRAPHQL_QUERY,
+      variables: { login: LOGIN, after },
+    }),
   });
-  if (!res.ok) throw new Error(`GraphQL HTTP ${res.status}`);
-  const json = await res.json();
-  if (json.errors) throw new Error("GraphQL errors: " + JSON.stringify(json.errors).slice(0, 300));
-  if (!json.data?.user) throw new Error("GraphQL returned no user");
-  const u = json.data.user;
-  const nodes = u.repositories.nodes;
+  if (!response.ok) throw new Error(`GraphQL returned HTTP ${response.status}`);
+  const payload = await response.json();
+  if (payload.errors?.length) {
+    throw new Error(`GraphQL errors: ${JSON.stringify(payload.errors).slice(0, 400)}`);
+  }
+  if (!payload.data?.user) throw new Error("GraphQL returned no user data");
+  return payload.data.user;
+}
+
+function addLanguages(target, pairs) {
+  for (const [name, bytes] of pairs) {
+    target[name] = (target[name] || 0) + bytes;
+  }
+}
+
+async function fromGraphQL() {
+  let after = null;
+  let userData;
+  const repos = [];
+
+  do {
+    const user = await requestGraphQL(after);
+    userData = userData || user;
+    repos.push(...user.repositories.nodes);
+
+    for (const repo of user.repositories.nodes) {
+      if (repo.languages.pageInfo.hasNextPage) {
+        throw new Error("A repository has more than 100 reported languages");
+      }
+    }
+
+    const page = user.repositories.pageInfo;
+    after = page.hasNextPage ? page.endCursor : null;
+  } while (after);
+
+  if (!userData) throw new Error("GraphQL returned no repository data");
+  const langs = {};
+  for (const repo of repos) {
+    addLanguages(langs, repo.languages.edges.map(({ node, size }) => [node.name, size]));
+  }
+
+  const calendar = userData.contributionsCollection.contributionCalendar;
   return {
-    source: "graphql",
-    followers: u.followers.totalCount,
-    repoCount: u.repositories.totalCount,
-    stars: nodes.reduce((a, r) => a + r.stargazerCount, 0),
-    prs: u.pullRequests.totalCount,
-    commits: u.contributionsCollection.totalCommitContributions,
-    total: u.contributionsCollection.contributionCalendar.totalContributions,
-    days: u.contributionsCollection.contributionCalendar.weeks.flatMap((w) => w.contributionDays),
-    langs: sumLangs(nodes.flatMap((r) => (r.languages?.edges || []).map((e) => [e.node.name, e.size]))),
+    source: "GraphQL",
+    followers: userData.followers.totalCount,
+    repoCount: userData.repositories.totalCount,
+    stars: repos.reduce((total, repo) => total + repo.stargazerCount, 0),
+    total: calendar.totalContributions,
+    days: calendar.weeks.flatMap((week) => week.contributionDays),
+    langs,
   };
 }
 
-// ---------- Source 2: public data ----------
-async function viaPublic() {
-  const auth = TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {};
-  const user = await getJson(`https://api.github.com/users/${LOGIN}`, auth);
-  const repos = (await getJson(`https://api.github.com/users/${LOGIN}/repos?per_page=100&type=owner`, auth)).filter((r) => !r.fork);
-  const pairs = [];
-  for (const r of repos) {
-    try {
-      const l = await getJson(`https://api.github.com/repos/${LOGIN}/${r.name}/languages`, auth);
-      pairs.push(...Object.entries(l));
-    } catch (e) { console.warn("languages failed for", r.name, e.message); }
+async function fetchAllOwnedPublicRepos(headers) {
+  const repos = [];
+  for (let page = 1; ; page += 1) {
+    const batch = await requestJson(
+      `https://api.github.com/users/${LOGIN}/repos?type=owner&visibility=public&per_page=100&page=${page}`,
+      headers,
+    );
+    if (!Array.isArray(batch)) throw new Error("GitHub returned an invalid repository list");
+    repos.push(...batch.filter((repo) => !repo.fork));
+    if (batch.length < 100) return repos;
   }
-  let prs = 0;
-  try {
-    const s = await getJson(`https://api.github.com/search/issues?q=author:${LOGIN}+type:pr&per_page=1`, auth);
-    prs = s.total_count || 0;
-  } catch (e) { console.warn("PR count failed:", e.message); }
+}
 
-  const html = await (await fetch(`https://github.com/users/${LOGIN}/contributions`, { headers: UA })).text();
-  const days = parseCalendar(html);
-  if (!days.length) throw new Error("could not parse contribution calendar");
-  const total = days.reduce((a, d) => a + d.contributionCount, 0);
+function parseContributionCalendar(html) {
+  const heading = html.match(
+    /<h2\b[^>]*id="js-contribution-activity-description"[^>]*>([\s\S]*?)<\/h2>/i,
+  );
+  const headingText = heading?.[1].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const headingCount = headingText?.match(/([\d,]+)\s+contributions?/i);
+  if (!headingCount) throw new Error("Could not read the public contribution total");
+  const total = Number(headingCount[1].replace(/,/g, ""));
+
+  const tooltipCounts = new Map();
+  for (const match of html.matchAll(/<tool-tip\b([^>]*)>([\s\S]*?)<\/tool-tip>/gi)) {
+    const target = match[1].match(/\bfor="([^"]+)"/i)?.[1];
+    if (!target) continue;
+    const text = match[2].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    const count = text.match(/^([\d,]+)\s+contributions?/i);
+    tooltipCounts.set(target, count ? Number(count[1].replace(/,/g, "")) : 0);
+  }
+
+  const days = [];
+  for (const match of html.matchAll(/<td\b([^>]*)>/gi)) {
+    const attrs = match[1];
+    const date = attrs.match(/\bdata-date="(\d{4}-\d{2}-\d{2})"/i)?.[1];
+    if (!date) continue;
+    const id = attrs.match(/\bid="([^"]+)"/i)?.[1];
+    if (!id || !tooltipCounts.has(id)) {
+      throw new Error(`Could not read the public contribution count for ${date}`);
+    }
+    days.push({ date, contributionCount: tooltipCounts.get(id) });
+  }
+
+  days.sort((a, b) => a.date.localeCompare(b.date));
+  if (days.length === 0) throw new Error("The public contribution calendar contained no days");
+  const dailyTotal = days.reduce((sum, day) => sum + day.contributionCount, 0);
+  if (dailyTotal !== total) {
+    throw new Error(`Public calendar total mismatch: heading=${total}, daily=${dailyTotal}`);
+  }
+  return { total, days };
+}
+
+async function fromPublicApis() {
+  const headers = TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {};
+  const [user, repos] = await Promise.all([
+    requestJson(`https://api.github.com/users/${LOGIN}`, headers),
+    fetchAllOwnedPublicRepos(headers),
+  ]);
+  const langs = {};
+
+  for (const repo of repos) {
+    const repoLanguages = await requestJson(
+      `https://api.github.com/repos/${LOGIN}/${repo.name}/languages`,
+      headers,
+    );
+    addLanguages(langs, Object.entries(repoLanguages));
+  }
+
+  const response = await fetch(`https://github.com/users/${LOGIN}/contributions`, {
+    headers: { ...UA, Accept: "text/html" },
+  });
+  if (!response.ok) {
+    throw new Error(`Public contribution page returned HTTP ${response.status}`);
+  }
+  const calendar = parseContributionCalendar(await response.text());
+
   return {
-    source: "public",
+    source: "public REST + contributions page",
     followers: user.followers,
     repoCount: repos.length,
-    stars: repos.reduce((a, r) => a + r.stargazers_count, 0),
-    prs,
-    commits: null, // not available without GraphQL
-    total,
-    days,
-    langs: sumLangs(pairs),
+    stars: repos.reduce((sum, repo) => sum + repo.stargazers_count, 0),
+    total: calendar.total,
+    days: calendar.days,
+    langs,
   };
 }
 
-function parseCalendar(html) {
-  const counts = {};
-  for (const m of html.matchAll(/<tool-tip[^>]*\sfor="([^"]+)"[^>]*>\s*([^<]*?)\s*<\/tool-tip>/g)) {
-    const n = m[2].match(/^(\d[\d,]*)\s+contribution/);
-    counts[m[1]] = n ? parseInt(n[1].replace(/,/g, ""), 10) : 0;
+async function loadStats() {
+  if (TOKEN) {
+    try {
+      return await fromGraphQL();
+    } catch (error) {
+      console.warn(`GraphQL unavailable (${error.message}); trying public sources.`);
+    }
   }
-  const days = [];
-  for (const m of html.matchAll(/<td[^>]*data-date="(\d{4}-\d{2}-\d{2})"[^>]*id="([^"]+)"[^>]*>/g)) {
-    days.push({ date: m[1], contributionCount: counts[m[2]] ?? 0 });
-  }
-  return days.sort((a, b) => a.date.localeCompare(b.date));
+  return fromPublicApis();
 }
 
-function sumLangs(pairs) {
-  const t = {};
-  for (const [n, s] of pairs) t[n] = (t[n] || 0) + s;
-  return t;
-}
-
-async function load() {
-  try { return await viaGraphQL(); }
-  catch (e) { console.warn("GraphQL unavailable (" + e.message + "), using public data"); }
-  return viaPublic(); // throws on failure -> job fails loudly, no fake numbers
-}
-
-// ---------- helpers ----------
-const wrap = (w, h, title, desc, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="t d">
-<title id="t">${esc(title)}</title>
-<desc id="d">${esc(desc)}</desc>
-<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="10" fill="${C.bg}" stroke="${C.border}"/>
-<g font-family="${SANS}">
-${body}
-</g>
+function svgDocument(width, height, title, description, body) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description">
+  <title id="title">${escape(title)}</title>
+  <desc id="description">${escape(description)}</desc>
+  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="18" fill="${COLORS.panel}" stroke="${COLORS.border}" stroke-width="2"/>
+  <g font-family="${FONT}">${body}</g>
 </svg>
 `;
-
-function streaks(days) {
-  let longest = 0, run = 0;
-  for (const d of days) { run = d.contributionCount > 0 ? run + 1 : 0; longest = Math.max(longest, run); }
-  let i = days.length - 1;
-  if (days[i] && days[i].contributionCount === 0) i--; // today may not be committed yet
-  let current = 0;
-  while (i >= 0 && days[i].contributionCount > 0) { current++; i--; }
-  return { current, longest };
 }
 
-const stamp = () => new Date().toISOString().slice(0, 10);
+function heading(title, date, width) {
+  return `<text x="32" y="42" fill="${COLORS.text}" font-size="19" font-weight="700">${escape(title)}</text>
+  <text x="${width - 32}" y="42" fill="${COLORS.muted}" font-size="12" text-anchor="end">updated ${date}</text>`;
+}
 
-function statsSvg(d) {
-  const { current, longest } = streaks(d.days);
-  const plural = (n) => `${n} ${n === 1 ? "day" : "days"}`;
-  const cells = [
-    [fmt(d.total), "Contributions, last year"],
-    [d.commits == null ? fmt(d.days.filter((x) => x.contributionCount > 0).length) : fmt(d.commits), d.commits == null ? "Active days, last year" : "Commits, last year"],
-    [plural(current), "Current streak"],
-    [plural(longest), "Longest streak"],
-    [fmt(d.prs), "Pull requests"],
-    [fmt(d.repoCount), "Public repositories"],
+function overviewSvg(data, date) {
+  const metrics = [
+    ["Public repositories", data.repoCount],
+    ["Stars on owned public repos", data.stars],
+    ["Followers", data.followers],
+    ["Contributions · last year", data.total],
   ];
-  const W = 880, cw = 280;
-  let b = `<text x="32" y="44" font-size="16" font-weight="700" fill="${C.txt}">GitHub Activity Overview</text>
-<text x="848" y="44" font-size="12" fill="${C.mut}" text-anchor="end">Live from GitHub · updated ${stamp()}</text>`;
-  cells.forEach(([v, l], i) => {
-    const x = 32 + (i % 3) * cw, y = 92 + Math.floor(i / 3) * 62;
-    b += `\n<text x="${x}" y="${y}" font-size="22" font-weight="700" fill="${i === 2 || i === 3 ? C.acc2 : C.txt}">${esc(v)}</text><text x="${x}" y="${y + 20}" font-size="12.5" fill="${C.mut}">${esc(l)}</text>`;
-  });
-  return wrap(W, 195, "GitHub Activity Overview", cells.map(([v, l]) => `${l}: ${v}`).join(". "), b);
+  const positions = [[32, 102], [520, 102], [32, 178], [520, 178]];
+  const body = [
+    heading("GitHub overview", date, 1000),
+    ...metrics.map(([label, value], index) => {
+      const [x, y] = positions[index];
+      return `<rect x="${x}" y="${y - 31}" width="448" height="58" rx="12" fill="${COLORS.bg}" stroke="${COLORS.border}"/>
+  <text x="${x + 18}" y="${y - 3}" fill="${COLORS.text}" font-size="23" font-weight="700">${number(value)}</text>
+  <text x="${x + 18}" y="${y + 17}" fill="${COLORS.muted}" font-size="12">${escape(label)}</text>`;
+    }),
+  ].join("\n");
+  return svgDocument(
+    1000,
+    238,
+    "GitHub overview",
+    metrics.map(([label, value]) => `${label}: ${number(value)}`).join(". "),
+    body,
+  );
 }
 
-function languagesSvg(d) {
-  const tot = d.langs;
-  const sum = Object.values(tot).reduce((a, b) => a + b, 0) || 1;
-  const list = Object.entries(tot).sort((a, b) => b[1] - a[1]);
-  const top = list.slice(0, 6);
-  const rest = list.slice(6).reduce((a, [, s]) => a + s, 0);
-  if (rest) top.push(["Other", rest]);
-  const shades = ["#8B5CF6", "#A78BFA", "#C4B5FD", "#6D28D9", "#71717A", "#52525B", "#3F3F46"];
-  const W = 880, bx = 32, bw = 816;
-  let b = `<text x="32" y="44" font-size="16" font-weight="700" fill="${C.txt}">Language Breakdown</text>
-<text x="848" y="44" font-size="12" fill="${C.mut}" text-anchor="end">By bytes across public repositories · updated ${stamp()}</text>
-<clipPath id="bar"><rect x="${bx}" y="64" width="${bw}" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">`;
-  let x = bx;
-  top.forEach(([, s], i) => { const w = (s / sum) * bw; b += `<rect x="${x.toFixed(1)}" y="64" width="${w.toFixed(1)}" height="10" fill="${shades[i]}"/>`; x += w; });
-  b += "</g>";
-  top.forEach(([n, s], i) => {
-    const col = i % 4, row = Math.floor(i / 4);
-    const lx = 32 + col * 204, ly = 110 + row * 26;
-    b += `\n<circle cx="${lx + 5}" cy="${ly - 4}" r="4" fill="${shades[i]}"/><text x="${lx + 18}" y="${ly}" font-size="12.5" fill="${C.txt}">${esc(n)} <tspan fill="${C.mut}">(${((s / sum) * 100).toFixed(1)}%)</tspan></text>`;
-  });
-  const H = 110 + Math.floor((top.length - 1) / 4) * 26 + 26;
-  return wrap(W, H, "Language Breakdown", top.map(([n, s]) => `${n} ${((s / sum) * 100).toFixed(1)}%`).join(", "), b);
-}
+function languagesSvg(data, date) {
+  const entries = Object.entries(data.langs).sort((a, b) => b[1] - a[1]);
+  const totalBytes = entries.reduce((sum, [, bytes]) => sum + bytes, 0);
+  const shown = entries.slice(0, 8);
+  const remaining = entries.slice(8).reduce((sum, [, bytes]) => sum + bytes, 0);
+  if (remaining > 0) shown.push(["Other", remaining]);
 
-function contributionsSvg(d) {
-  // rebuild week columns (Sun-first) from the flat day list
-  const weeks = [];
-  let cur = [];
-  for (const day of d.days) {
-    const dow = new Date(day.date + "T00:00:00Z").getUTCDay();
-    if (dow === 0 && cur.length) { weeks.push(cur); cur = []; }
-    cur.push({ ...day, dow });
+  let body = heading("Languages across public repositories", date, 1000);
+  if (totalBytes === 0) {
+    body += `<text x="32" y="100" fill="${COLORS.muted}" font-size="15">No language bytes were reported by GitHub.</text>`;
+    return svgDocument(1000, 132, "Language breakdown", "No language bytes were reported by GitHub.", body);
   }
-  if (cur.length) weeks.push(cur);
 
-  const max = Math.max(1, ...d.days.map((x) => x.contributionCount));
-  const level = (n) => (n === 0 ? 0 : Math.min(4, Math.ceil((n / max) * 4)));
-  const fills = [C.border, "#8B5CF6", "#8B5CF6", "#8B5CF6", "#A78BFA"];
-  const ops = [0.8, 0.35, 0.6, 0.85, 1];
-  const step = 15, size = 11, gx = 60, gy = 80;
-  let b = `<text x="32" y="44" font-size="16" font-weight="700" fill="${C.txt}">Annual Contribution Calendar</text>
-<text x="848" y="44" font-size="12" fill="${C.mut}" text-anchor="end">${fmt(d.total)} contributions in the last year</text>`;
-  [["Mon", 1], ["Wed", 3], ["Fri", 5]].forEach(([n, r]) => { b += `\n<text x="32" y="${gy + r * step + 9}" font-size="10.5" fill="${C.mut}">${n}</text>`; });
-  let lastMonth = -1;
-  weeks.forEach((w, wi) => {
-    const m = new Date(w[0].date + "T00:00:00Z").getUTCMonth();
-    if (m !== lastMonth && wi < weeks.length - 2) {
-      b += `\n<text x="${gx + wi * step}" y="${gy - 10}" font-size="10.5" fill="${C.mut}">${MONTHS[m]}</text>`;
-      lastMonth = m;
-    }
-    w.forEach((day) => {
-      const l = level(day.contributionCount);
-      b += `\n<rect x="${gx + wi * step}" y="${gy + day.dow * step}" width="${size}" height="${size}" rx="2.5" fill="${fills[l]}" fill-opacity="${ops[l]}"><title>${esc(day.date)}: ${day.contributionCount}</title></rect>`;
-    });
+  const barX = 32;
+  const barY = 62;
+  const barWidth = 936;
+  let offset = 0;
+  shown.forEach(([name, bytes], index) => {
+    const segmentWidth = (bytes / totalBytes) * barWidth;
+    body += `<rect x="${(barX + offset).toFixed(2)}" y="${barY}" width="${segmentWidth.toFixed(2)}" height="12" fill="${COLORS.palette[index % COLORS.palette.length]}"/>`;
+    offset += segmentWidth;
   });
-  const ly = gy + 7 * step + 16;
-  b += `\n<text x="${848 - 5 * 16 - 60}" y="${ly + 8}" font-size="10.5" fill="${C.mut}">Less</text>`;
-  for (let l = 0; l < 5; l++) b += `<rect x="${848 - 5 * 16 - 28 + l * 16}" y="${ly}" width="11" height="11" rx="2.5" fill="${fills[l]}" fill-opacity="${ops[l]}"/>`;
-  b += `<text x="848" y="${ly + 8}" font-size="10.5" fill="${C.mut}" text-anchor="end">More</text>`;
-  return wrap(880, ly + 26, "Annual Contribution Calendar", `${d.total} contributions in the last year.`, b);
+  shown.forEach(([name, bytes], index) => {
+    const column = index % 3;
+    const row = Math.floor(index / 3);
+    const x = 36 + column * 314;
+    const y = 112 + row * 31;
+    const percent = ((bytes / totalBytes) * 100).toFixed(1);
+    body += `<circle cx="${x}" cy="${y - 4}" r="5" fill="${COLORS.palette[index % COLORS.palette.length]}"/>
+  <text x="${x + 14}" y="${y}" fill="${COLORS.text}" font-size="13">${escape(name)}</text>
+  <text x="${x + 286}" y="${y}" fill="${COLORS.muted}" font-size="12" text-anchor="end">${percent}%</text>`;
+  });
+
+  const height = 130 + Math.ceil(shown.length / 3) * 31;
+  return svgDocument(
+    1000,
+    height,
+    "Language breakdown",
+    shown.map(([name, bytes]) => `${name}: ${((bytes / totalBytes) * 100).toFixed(1)}%`).join(". "),
+    body,
+  );
 }
 
-const data = await load();
-console.log(`source=${data.source} total=${data.total} repos=${data.repoCount} prs=${data.prs} langs=${Object.keys(data.langs).join(",")}`);
-mkdirSync(OUT, { recursive: true });
-writeFileSync(`${OUT}/github-stats.svg`, statsSvg(data));
-writeFileSync(`${OUT}/languages.svg`, languagesSvg(data));
-writeFileSync(`${OUT}/contributions.svg`, contributionsSvg(data));
-console.log("Generated stats SVGs in", OUT);
+function contributionsSvg(data, date) {
+  const weeks = [];
+  let week = [];
+  for (const day of data.days) {
+    const weekday = new Date(`${day.date}T00:00:00Z`).getUTCDay();
+    if (weekday === 0 && week.length) {
+      weeks.push(week);
+      week = [];
+    }
+    week.push({ ...day, weekday });
+  }
+  if (week.length) weeks.push(week);
+
+  const step = 16;
+  const cell = 12;
+  const gridX = 70;
+  const gridY = 86;
+  const max = Math.max(...data.days.map((day) => day.contributionCount));
+  const fills = [COLORS.border, "#5B21B6", "#7C3AED", COLORS.accent, COLORS.accentLight];
+  const opacities = [0.85, 0.75, 0.85, 0.95, 1];
+  let body = `${heading("Contribution calendar · last year", date, 1000)}
+  <text x="32" y="66" fill="${COLORS.muted}" font-size="12">${number(data.total)} contributions</text>`;
+  [["Mon", 1], ["Wed", 3], ["Fri", 5]].forEach(([label, row]) => {
+    body += `<text x="32" y="${gridY + row * step + 9}" fill="${COLORS.muted}" font-size="10">${label}</text>`;
+  });
+
+  let lastMonth = -1;
+  weeks.forEach((days, index) => {
+    const month = new Date(`${days[0].date}T00:00:00Z`).getUTCMonth();
+    if (month !== lastMonth && index < weeks.length - 1) {
+      body += `<text x="${gridX + index * step}" y="${gridY - 12}" fill="${COLORS.muted}" font-size="10">${new Date(Date.UTC(2020, month, 1)).toLocaleString("en-US", { month: "short", timeZone: "UTC" })}</text>`;
+      lastMonth = month;
+    }
+    for (const day of days) {
+      const level = day.contributionCount === 0 || max === 0
+        ? 0
+        : Math.min(4, Math.ceil((day.contributionCount / max) * 4));
+      body += `<rect x="${gridX + index * step}" y="${gridY + day.weekday * step}" width="${cell}" height="${cell}" rx="3" fill="${fills[level]}" fill-opacity="${opacities[level]}"><title>${escape(day.date)}: ${number(day.contributionCount)}</title></rect>`;
+    }
+  });
+
+  return svgDocument(
+    1000,
+    226,
+    "Contribution calendar",
+    `${number(data.total)} contributions in the last year. Each cell represents one day.`,
+    body,
+  );
+}
+
+async function main() {
+  const data = await loadStats();
+  const date = updated();
+  const files = new Map([
+    ["stats-overview.svg", overviewSvg(data, date)],
+    ["stats-languages.svg", languagesSvg(data, date)],
+    ["stats-contributions.svg", contributionsSvg(data, date)],
+  ]);
+
+  mkdirSync(OUT, { recursive: true });
+  for (const [name, content] of files) {
+    writeFileSync(join(OUT, name), content, "utf8");
+  }
+  console.log(
+    `source=${data.source} followers=${data.followers} publicRepos=${data.repoCount} stars=${data.stars} contributions=${data.total}`,
+  );
+  console.log(`languages=${Object.keys(data.langs).join(", ") || "none reported"}`);
+  console.log(`updated=${date}`);
+  console.log(`Generated ${files.size} SVGs in ${OUT}`);
+}
+
+main().catch((error) => {
+  console.error(`Unable to generate live GitHub stats: ${error.message}`);
+  process.exitCode = 1;
+});

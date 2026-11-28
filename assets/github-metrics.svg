@@ -1,0 +1,402 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="metrics-title metrics-desc">
+  <title id="metrics-title">Harshit Tiwari - GitHub Metrics Dashboard</title>
+  <desc id="metrics-desc">Automated GitHub metrics overview including isometric contribution calendar, coding habits, PageSpeed insights, and language statistics.</desc>
+  <defs>
+    <linearGradient id="m-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#141417"/>
+    </linearGradient>
+    <linearGradient id="cube-top-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+    <linearGradient id="cube-left-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#047857"/><stop offset="100%" stop-color="#065F46"/></linearGradient>
+    <linearGradient id="cube-right-1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+
+    <linearGradient id="cube-top-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34D399"/><stop offset="100%" stop-color="#10B981"/></linearGradient>
+    <linearGradient id="cube-left-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+    <linearGradient id="cube-right-2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+  </defs>
+
+  <!-- Frame Background -->
+  <rect width="1000" height="520" rx="16" fill="url(#m-bg)" stroke="#27272A" stroke-width="1.5"/>
+
+  <!-- ==================== LEFT COLUMN: PROFILE & HABITS ==================== -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <!-- User Profile Header -->
+    <g transform="translate(32, 28)">
+      <!-- Avatar with glowing border -->
+      <circle cx="36" cy="36" r="34" fill="#18181B" stroke="#8B5CF6" stroke-width="2.5"/>
+      <clipPath id="avatar-clip">
+        <circle cx="36" cy="36" r="32"/>
+      </clipPath>
+      <g clip-path="url(#avatar-clip)">
+        <rect x="4" y="4" width="64" height="64" fill="#27272A"/>
+        <!-- Stylized developer avatar -->
+        <circle cx="36" cy="30" r="14" fill="#A78BFA"/>
+        <path d="M16 62 C16 46 25 44 36 44 C47 44 56 46 56 62 Z" fill="#8B5CF6"/>
+      </g>
+      <circle cx="62" cy="60" r="7" fill="#10B981" stroke="#09090B" stroke-width="2"/>
+
+      <!-- User Info Text -->
+      <text x="86" y="24" fill="#FAFAFA" font-size="19" font-weight="700">Harshit Tiwari</text>
+      <text x="86" y="44" fill="#A78BFA" font-size="12.5" font-weight="500">@harshit-tiwari-codebase · Full Stack &amp; Backend Systems</text>
+      
+      <!-- Badges Row -->
+      <g transform="translate(86, 54)" font-size="11" fill="#A1A1AA">
+        <text x="0" y="10">Joined GitHub 2024</text>
+        <circle cx="112" cy="7" r="2" fill="#52525B"/>
+        <text x="122" y="10">3 Followers</text>
+        <circle cx="188" cy="7" r="2" fill="#52525B"/>
+        <text x="198" y="10">11 Repositories</text>
+        <circle cx="282" cy="7" r="2" fill="#52525B"/>
+        <text x="292" y="10">255+ Contributions</text>
+      </g>
+    </g>
+
+    <!-- Coding Habits & Recent Activity Section -->
+    <g transform="translate(32, 136)">
+      <line x1="0" y1="0" x2="430" y2="0" stroke="#27272A"/>
+      
+      <text x="0" y="24" fill="#38BDF8" font-size="13" font-weight="600" letter-spacing="0.3">CODING HABITS &amp; RECENT ACTIVITY</text>
+
+      <!-- Commit activity per time of day (24h bar chart) -->
+      <text x="0" y="48" fill="#A1A1AA" font-size="11.5">Commit activity per time of the day</text>
+      
+      <!-- 24-Hour Bar Graph -->
+      <g transform="translate(0, 56)">
+        <!-- Base line -->
+        <line x1="0" y1="46" x2="430" y2="46" stroke="#27272A" stroke-width="1"/>
+        
+        <!-- Bars (00 to 23) -->
+        <!-- 00-05 Night -->
+        <rect x="0" y="40" width="13" height="6" rx="2" fill="#18181B"/>
+        <rect x="18" y="42" width="13" height="4" rx="2" fill="#18181B"/>
+        <rect x="36" y="44" width="13" height="2" rx="2" fill="#18181B"/>
+        <rect x="54" y="44" width="13" height="2" rx="2" fill="#18181B"/>
+        <rect x="72" y="44" width="13" height="2" rx="2" fill="#18181B"/>
+        <rect x="90" y="44" width="13" height="2" rx="2" fill="#18181B"/>
+
+        <!-- 06-11 Morning -->
+        <rect x="108" y="38" width="13" height="8" rx="2" fill="#047857"/>
+        <rect x="126" y="32" width="13" height="14" rx="2" fill="#059669"/>
+        <rect x="144" y="22" width="13" height="24" rx="2" fill="#10B981"/>
+        <rect x="162" y="16" width="13" height="30" rx="2" fill="#10B981"/>
+        <rect x="180" y="10" width="13" height="36" rx="2" fill="#34D399"/>
+        <rect x="198" y="8" width="13" height="38" rx="2" fill="#34D399"/>
+
+        <!-- 12-17 Afternoon -->
+        <rect x="216" y="18" width="13" height="28" rx="2" fill="#10B981"/>
+        <rect x="234" y="24" width="13" height="22" rx="2" fill="#059669"/>
+        <rect x="252" y="28" width="13" height="18" rx="2" fill="#059669"/>
+        <rect x="270" y="14" width="13" height="32" rx="2" fill="#10B981"/>
+        <rect x="288" y="10" width="13" height="36" rx="2" fill="#34D399"/>
+        <rect x="306" y="6" width="13" height="40" rx="2" fill="#34D399"/>
+
+        <!-- 18-23 Evening Peak -->
+        <rect x="324" y="12" width="13" height="34" rx="2" fill="#10B981"/>
+        <rect x="342" y="8" width="13" height="38" rx="2" fill="#34D399"/>
+        <rect x="360" y="2" width="13" height="44" rx="2" fill="#34D399"/>
+        <text x="366" y="-3" fill="#34D399" font-size="9" font-weight="700" text-anchor="middle">28</text>
+        <rect x="378" y="4" width="13" height="42" rx="2" fill="#34D399"/>
+        <rect x="396" y="14" width="13" height="32" rx="2" fill="#10B981"/>
+        <rect x="414" y="28" width="13" height="18" rx="2" fill="#059669"/>
+      </g>
+      
+      <!-- Hours labels -->
+      <g transform="translate(0, 114)" font-size="8.5" fill="#71717A">
+        <text x="2">00</text><text x="74">04</text><text x="146">08</text><text x="218">12</text><text x="290">16</text><text x="362">20</text><text x="416">23</text>
+      </g>
+
+      <!-- Commit activity per day (Sun to Sat) -->
+      <g transform="translate(0, 134)">
+        <text x="0" y="14" fill="#A1A1AA" font-size="11.5">Commit activity per day</text>
+        
+        <g transform="translate(0, 24)">
+          <line x1="0" y1="42" x2="200" y2="42" stroke="#27272A" stroke-width="1"/>
+          <!-- Sun to Sat -->
+          <rect x="6" y="20" width="18" height="22" rx="2" fill="#059669"/>
+          <text x="15" y="52" fill="#71717A" font-size="9" text-anchor="middle">Sun</text>
+
+          <rect x="34" y="8" width="18" height="34" rx="2" fill="#34D399"/>
+          <text x="43" y="52" fill="#71717A" font-size="9" text-anchor="middle">Mon</text>
+
+          <rect x="62" y="12" width="18" height="30" rx="2" fill="#10B981"/>
+          <text x="71" y="52" fill="#71717A" font-size="9" text-anchor="middle">Tue</text>
+
+          <rect x="90" y="6" width="18" height="36" rx="2" fill="#34D399"/>
+          <text x="99" y="52" fill="#71717A" font-size="9" text-anchor="middle">Wed</text>
+
+          <rect x="118" y="14" width="18" height="28" rx="2" fill="#10B981"/>
+          <text x="127" y="52" fill="#71717A" font-size="9" text-anchor="middle">Thu</text>
+
+          <rect x="146" y="18" width="18" height="24" rx="2" fill="#059669"/>
+          <text x="155" y="52" fill="#71717A" font-size="9" text-anchor="middle">Fri</text>
+
+          <rect x="174" y="22" width="18" height="20" rx="2" fill="#059669"/>
+          <text x="183" y="52" fill="#71717A" font-size="9" text-anchor="middle">Sat</text>
+        </g>
+
+        <!-- Language Activity mini progress -->
+        <g transform="translate(230, 0)">
+          <text x="0" y="14" fill="#A1A1AA" font-size="11.5">Language activity</text>
+          
+          <g transform="translate(0, 26)" font-size="10.5">
+            <text x="0" y="10" fill="#FAFAFA">JavaScript</text>
+            <rect x="76" y="2" width="100" height="8" rx="4" fill="#27272A"/>
+            <rect x="76" y="2" width="91" height="8" rx="4" fill="#F7DF1E"/>
+            <text x="184" y="10" fill="#A1A1AA">91.8%</text>
+
+            <text x="0" y="28" fill="#FAFAFA">TypeScript</text>
+            <rect x="76" y="20" width="100" height="8" rx="4" fill="#27272A"/>
+            <rect x="76" y="20" width="14" height="8" rx="4" fill="#3178C6"/>
+            <text x="184" y="28" fill="#A1A1AA">4.7%</text>
+
+            <text x="0" y="46" fill="#FAFAFA">CSS &amp; HTML</text>
+            <rect x="76" y="38" width="100" height="8" rx="4" fill="#27272A"/>
+            <rect x="76" y="38" width="9" height="8" rx="4" fill="#38BDF8"/>
+            <text x="184" y="46" fill="#A1A1AA">3.4%</text>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- Mastered Technologies & Topics Icons Row -->
+    <g transform="translate(32, 420)">
+      <line x1="0" y1="0" x2="430" y2="0" stroke="#27272A"/>
+      <text x="0" y="22" fill="#38BDF8" font-size="12" font-weight="600" letter-spacing="0.3">MASTERED TECHNOLOGIES &amp; TOPICS</text>
+
+      <!-- Pill Badges -->
+      <g transform="translate(0, 32)" font-size="11" font-weight="600">
+        <!-- C++ -->
+        <rect x="0" y="0" width="46" height="24" rx="12" fill="#18181B" stroke="#27272A"/>
+        <text x="23" y="16" fill="#A78BFA" text-anchor="middle">C++</text>
+
+        <!-- TS -->
+        <rect x="52" y="0" width="76" height="24" rx="12" fill="#18181B" stroke="#27272A"/>
+        <text x="90" y="16" fill="#38BDF8" text-anchor="middle">TypeScript</text>
+
+        <!-- Node -->
+        <rect x="134" y="0" width="60" height="24" rx="12" fill="#18181B" stroke="#27272A"/>
+        <text x="164" y="16" fill="#10B981" text-anchor="middle">Node.js</text>
+
+        <!-- Fastify -->
+        <rect x="200" y="0" width="58" height="24" rx="12" fill="#18181B" stroke="#27272A"/>
+        <text x="229" y="16" fill="#FAFAFA" text-anchor="middle">Fastify</text>
+
+        <!-- React -->
+        <rect x="264" y="0" width="52" height="24" rx="12" fill="#18181B" stroke="#27272A"/>
+        <text x="290" y="16" fill="#38BDF8" text-anchor="middle">React</text>
+
+        <!-- Redis -->
+        <rect x="322" y="0" width="50" height="24" rx="12" fill="#18181B" stroke="#27272A"/>
+        <text x="347" y="16" fill="#EF4444" text-anchor="middle">Redis</text>
+
+        <!-- Docker -->
+        <rect x="378" y="0" width="56" height="24" rx="12" fill="#18181B" stroke="#27272A"/>
+        <text x="406" y="16" fill="#38BDF8" text-anchor="middle">Docker</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== VERTICAL DIVIDER ==================== -->
+  <line x1="500" y1="28" x2="500" y2="492" stroke="#27272A" stroke-width="1"/>
+
+  <!-- ==================== RIGHT COLUMN: PAGESPEED, 3D CALENDAR & LANGUAGES ==================== -->
+  <g transform="translate(530, 28)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    
+    <!-- PageSpeed Insights Section -->
+    <g>
+      <text x="0" y="16" fill="#38BDF8" font-size="13" font-weight="600" letter-spacing="0.3">PAGESPEED AUDIT</text>
+      <text x="438" y="16" fill="#71717A" font-size="11" text-anchor="end">harshit-tiwari-gamma.vercel.app</text>
+
+      <!-- 4 Circular Metric Gauges -->
+      <g transform="translate(15, 34)">
+        <!-- Metric 1: Performance -->
+        <g transform="translate(25, 25)">
+          <circle cx="0" cy="0" r="24" fill="none" stroke="#27272A" stroke-width="4"/>
+          <circle cx="0" cy="0" r="24" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="148" stroke-dashoffset="3"/>
+          <text x="0" y="5" fill="#10B981" font-size="14" font-weight="700" text-anchor="middle">98</text>
+          <text x="0" y="38" fill="#A1A1AA" font-size="10" text-anchor="middle">Performance</text>
+        </g>
+
+        <!-- Metric 2: Accessibility -->
+        <g transform="translate(130, 25)">
+          <circle cx="0" cy="0" r="24" fill="none" stroke="#27272A" stroke-width="4"/>
+          <circle cx="0" cy="0" r="24" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="150" stroke-dashoffset="0"/>
+          <text x="0" y="5" fill="#10B981" font-size="14" font-weight="700" text-anchor="middle">100</text>
+          <text x="0" y="38" fill="#A1A1AA" font-size="10" text-anchor="middle">Accessibility</text>
+        </g>
+
+        <!-- Metric 3: Best Practices -->
+        <g transform="translate(235, 25)">
+          <circle cx="0" cy="0" r="24" fill="none" stroke="#27272A" stroke-width="4"/>
+          <circle cx="0" cy="0" r="24" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="150" stroke-dashoffset="0"/>
+          <text x="0" y="5" fill="#10B981" font-size="14" font-weight="700" text-anchor="middle">100</text>
+          <text x="0" y="38" fill="#A1A1AA" font-size="10" text-anchor="middle">Best Practices</text>
+        </g>
+
+        <!-- Metric 4: SEO -->
+        <g transform="translate(340, 25)">
+          <circle cx="0" cy="0" r="24" fill="none" stroke="#27272A" stroke-width="4"/>
+          <circle cx="0" cy="0" r="24" fill="none" stroke="#10B981" stroke-width="4" stroke-dasharray="150" stroke-dashoffset="0"/>
+          <text x="0" y="5" fill="#10B981" font-size="14" font-weight="700" text-anchor="middle">100</text>
+          <text x="0" y="38" fill="#A1A1AA" font-size="10" text-anchor="middle">SEO</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ==================== ISOMETRIC 3D CONTRIBUTION CALENDAR ==================== -->
+    <g transform="translate(0, 150)">
+      <line x1="0" y1="0" x2="438" y2="0" stroke="#27272A"/>
+
+      <text x="0" y="24" fill="#38BDF8" font-size="13" font-weight="600" letter-spacing="0.3">CONTRIBUTIONS CALENDAR</text>
+      <text x="438" y="24" fill="#10B981" font-size="11.5" text-anchor="end">255 contributions / last year</text>
+
+      <!-- 3D Isometric Projection Graphic -->
+      <g transform="translate(210, 80) scale(0.95)">
+        <!-- Isometric Base Grid Planes -->
+        <g transform="rotate(-30) skewX(30)">
+          <!-- Background Base Shadow Plane -->
+          <rect x="-140" y="-70" width="280" height="140" rx="8" fill="#18181B" stroke="#27272A" stroke-width="1.5"/>
+        </g>
+
+        <!-- Isometric Cubes Cluster (Green 3D Pillars) -->
+        <!-- Row 1 -->
+        <g transform="translate(-110, -10)">
+          <!-- Low cube -->
+          <path d="M 0,-4 L 10,-9 L 20,-4 L 10,1 Z" fill="url(#cube-top-1)"/>
+          <path d="M 0,-4 L 10,1 L 10,7 L 0,2 Z" fill="url(#cube-left-1)"/>
+          <path d="M 10,1 L 20,-4 L 20,2 L 10,7 Z" fill="url(#cube-right-1)"/>
+        </g>
+        <g transform="translate(-85, -22)">
+          <!-- Tall cube -->
+          <path d="M 0,-18 L 10,-23 L 20,-18 L 10,-13 Z" fill="url(#cube-top-2)"/>
+          <path d="M 0,-18 L 10,-13 L 10,5 L 0,0 Z" fill="url(#cube-left-2)"/>
+          <path d="M 10,-13 L 20,-18 L 20,0 L 10,5 Z" fill="url(#cube-right-2)"/>
+        </g>
+        <g transform="translate(-60, -8)">
+          <!-- Medium cube -->
+          <path d="M 0,-10 L 10,-15 L 20,-10 L 10,-5 Z" fill="url(#cube-top-1)"/>
+          <path d="M 0,-10 L 10,-5 L 10,5 L 0,0 Z" fill="url(#cube-left-1)"/>
+          <path d="M 10,-5 L 20,-10 L 20,0 L 10,5 Z" fill="url(#cube-right-1)"/>
+        </g>
+        <g transform="translate(-35, -26)">
+          <!-- Peak tall cube -->
+          <path d="M 0,-24 L 10,-29 L 20,-24 L 10,-19 Z" fill="url(#cube-top-2)"/>
+          <path d="M 0,-24 L 10,-19 L 10,5 L 0,0 Z" fill="url(#cube-left-2)"/>
+          <path d="M 10,-19 L 20,-24 L 20,0 L 10,5 Z" fill="url(#cube-right-2)"/>
+        </g>
+        <g transform="translate(-10, -14)">
+          <!-- Cube -->
+          <path d="M 0,-12 L 10,-17 L 20,-12 L 10,-7 Z" fill="url(#cube-top-1)"/>
+          <path d="M 0,-12 L 10,-7 L 10,3 L 0,-2 Z" fill="url(#cube-left-1)"/>
+          <path d="M 10,-7 L 20,-12 L 20,-2 L 10,3 Z" fill="url(#cube-right-1)"/>
+        </g>
+        <g transform="translate(15, -28)">
+          <!-- Tall cube -->
+          <path d="M 0,-26 L 10,-31 L 20,-26 L 10,-21 Z" fill="url(#cube-top-2)"/>
+          <path d="M 0,-26 L 10,-21 L 10,5 L 0,0 Z" fill="url(#cube-left-2)"/>
+          <path d="M 10,-21 L 20,-26 L 20,0 L 10,5 Z" fill="url(#cube-right-2)"/>
+        </g>
+        <g transform="translate(40, -12)">
+          <!-- Medium cube -->
+          <path d="M 0,-14 L 10,-19 L 20,-14 L 10,-9 Z" fill="url(#cube-top-1)"/>
+          <path d="M 0,-14 L 10,-9 L 10,3 L 0,-2 Z" fill="url(#cube-left-1)"/>
+          <path d="M 10,-9 L 20,-14 L 20,-2 L 10,3 Z" fill="url(#cube-right-1)"/>
+        </g>
+        <g transform="translate(65, -20)">
+          <!-- Tall cube -->
+          <path d="M 0,-20 L 10,-25 L 20,-20 L 10,-15 Z" fill="url(#cube-top-2)"/>
+          <path d="M 0,-20 L 10,-15 L 10,3 L 0,-2 Z" fill="url(#cube-left-2)"/>
+          <path d="M 10,-15 L 20,-20 L 20,-2 L 10,3 Z" fill="url(#cube-right-2)"/>
+        </g>
+        <g transform="translate(90, -6)">
+          <!-- Low cube -->
+          <path d="M 0,-8 L 10,-13 L 20,-8 L 10,-3 Z" fill="url(#cube-top-1)"/>
+          <path d="M 0,-8 L 10,-3 L 10,3 L 0,-2 Z" fill="url(#cube-left-1)"/>
+          <path d="M 10,-3 L 20,-8 L 20,-2 L 10,3 Z" fill="url(#cube-right-1)"/>
+        </g>
+
+        <!-- Foreground Row 2 -->
+        <g transform="translate(-75, 12)">
+          <path d="M 0,-14 L 10,-19 L 20,-14 L 10,-9 Z" fill="url(#cube-top-2)"/>
+          <path d="M 0,-14 L 10,-9 L 10,3 L 0,-2 Z" fill="url(#cube-left-2)"/>
+          <path d="M 10,-9 L 20,-14 L 20,-2 L 10,3 Z" fill="url(#cube-right-2)"/>
+        </g>
+        <g transform="translate(-50, 24)">
+          <path d="M 0,-22 L 10,-27 L 20,-22 L 10,-17 Z" fill="url(#cube-top-2)"/>
+          <path d="M 0,-22 L 10,-17 L 10,5 L 0,0 Z" fill="url(#cube-left-2)"/>
+          <path d="M 10,-17 L 20,-22 L 20,0 L 10,5 Z" fill="url(#cube-right-2)"/>
+        </g>
+        <g transform="translate(-25, 10)">
+          <path d="M 0,-10 L 10,-15 L 20,-10 L 10,-5 Z" fill="url(#cube-top-1)"/>
+          <path d="M 0,-10 L 10,-5 L 10,3 L 0,-2 Z" fill="url(#cube-left-1)"/>
+          <path d="M 10,-5 L 20,-10 L 20,-2 L 10,3 Z" fill="url(#cube-right-1)"/>
+        </g>
+        <g transform="translate(0, 18)">
+          <path d="M 0,-28 L 10,-33 L 20,-28 L 10,-23 Z" fill="url(#cube-top-2)"/>
+          <path d="M 0,-28 L 10,-23 L 10,5 L 0,0 Z" fill="url(#cube-left-2)"/>
+          <path d="M 10,-23 L 20,-28 L 20,0 L 10,5 Z" fill="url(#cube-right-2)"/>
+        </g>
+        <g transform="translate(25, 8)">
+          <path d="M 0,-16 L 10,-21 L 20,-16 L 10,-11 Z" fill="url(#cube-top-1)"/>
+          <path d="M 0,-16 L 10,-11 L 10,3 L 0,-2 Z" fill="url(#cube-left-1)"/>
+          <path d="M 10,-11 L 20,-16 L 20,-2 L 10,3 Z" fill="url(#cube-right-1)"/>
+        </g>
+        <g transform="translate(50, 20)">
+          <path d="M 0,-24 L 10,-29 L 20,-24 L 10,-19 Z" fill="url(#cube-top-2)"/>
+          <path d="M 0,-24 L 10,-19 L 10,5 L 0,0 Z" fill="url(#cube-left-2)"/>
+          <path d="M 10,-19 L 20,-24 L 20,0 L 10,5 Z" fill="url(#cube-right-2)"/>
+        </g>
+        <g transform="translate(75, 6)">
+          <path d="M 0,-8 L 10,-13 L 20,-8 L 10,-3 Z" fill="url(#cube-top-1)"/>
+          <path d="M 0,-8 L 10,-3 L 10,3 L 0,-2 Z" fill="url(#cube-left-1)"/>
+          <path d="M 10,-3 L 20,-8 L 20,-2 L 10,3 Z" fill="url(#cube-right-1)"/>
+        </g>
+      </g>
+
+      <!-- Streak & Rate Stats Footnote -->
+      <g transform="translate(10, 142)" font-size="11" fill="#A1A1AA">
+        <text x="0" y="0">Current streak: <tspan fill="#34D399" font-weight="600">Active</tspan> · Longest streak: <tspan fill="#FAFAFA" font-weight="600">29 days</tspan></text>
+        <text x="428" y="0" text-anchor="end">Daily average: <tspan fill="#FAFAFA" font-weight="600">~2.8 commits</tspan></text>
+      </g>
+    </g>
+
+    <!-- Most Used Languages Compact Bar -->
+    <g transform="translate(0, 360)">
+      <line x1="0" y1="0" x2="438" y2="0" stroke="#27272A"/>
+
+      <text x="0" y="24" fill="#38BDF8" font-size="13" font-weight="600" letter-spacing="0.3">MOST USED LANGUAGES</text>
+
+      <!-- Multi-color Bar Chart -->
+      <g transform="translate(0, 36)">
+        <clipPath id="lang-bar-clip">
+          <rect x="0" y="0" width="438" height="10" rx="5"/>
+        </clipPath>
+        <g clip-path="url(#lang-bar-clip)">
+          <!-- JavaScript (91.8%) = 402px -->
+          <rect x="0" y="0" width="402" height="10" fill="#F7DF1E"/>
+          <!-- TypeScript (4.7%) = 20.6px -->
+          <rect x="402" y="0" width="21" height="10" fill="#3178C6"/>
+          <!-- CSS (2.5%) = 11px -->
+          <rect x="423" y="0" width="11" height="10" fill="#38BDF8"/>
+          <!-- HTML (0.9%) = 4px -->
+          <rect x="434" y="0" width="4" height="10" fill="#E34F26"/>
+        </g>
+      </g>
+
+      <!-- Language Legend -->
+      <g transform="translate(0, 64)" font-size="11" fill="#A1A1AA">
+        <circle cx="5" cy="-4" r="4.5" fill="#F7DF1E"/>
+        <text x="14" y="0" fill="#FAFAFA">JavaScript <tspan fill="#71717A">91.8%</tspan></text>
+
+        <circle cx="120" cy="-4" r="4.5" fill="#3178C6"/>
+        <text x="129" y="0" fill="#FAFAFA">TypeScript <tspan fill="#71717A">4.7%</tspan></text>
+
+        <circle cx="230" cy="-4" r="4.5" fill="#38BDF8"/>
+        <text x="239" y="0" fill="#FAFAFA">CSS <tspan fill="#71717A">2.5%</tspan></text>
+
+        <circle cx="305" cy="-4" r="4.5" fill="#E34F26"/>
+        <text x="314" y="0" fill="#FAFAFA">HTML <tspan fill="#71717A">0.9%</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

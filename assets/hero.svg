@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-labelledby="title description">
+  <title id="title">Harshit Tiwari — Backend Engineering</title>
+  <desc id="description">Third-year CSIT student focused on backend engineering, concurrency, distributed systems and C++.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#09090B"/>
+      <stop offset="1" stop-color="#18181B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="270" rx="20" fill="url(#background)"/>
+  <circle cx="1070" cy="68" r="152" fill="#8B5CF6" opacity=".09"/>
+  <circle cx="1128" cy="36" r="78" fill="none" stroke="#A78BFA" stroke-opacity=".3" stroke-width="1"/>
+  <circle cx="1128" cy="36" r="108" fill="none" stroke="#A78BFA" stroke-opacity=".18" stroke-width="1"/>
+  <path d="M845 222h290M900 236h230" stroke="#8B5CF6" stroke-opacity=".32" stroke-width="2"/>
+  <rect x="54" y="46" width="8" height="164" rx="4" fill="url(#accent)"/>
+  <text x="88" y="73" fill="#A78BFA" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3">HARSHIT TIWARI  /  BACKEND ENGINEERING</text>
+  <text x="84" y="139" fill="#FAFAFA" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="750">Systems that stay correct</text>
+  <text x="88" y="181" fill="#D4D4D8" font-family="Segoe UI, Arial, sans-serif" font-size="22">Concurrency · Distributed systems · DSA in C++</text>
+  <text x="88" y="218" fill="#A1A1AA" font-family="Segoe UI, Arial, sans-serif" font-size="16">B.Tech CSIT · IPS IES Academy · Madhya Pradesh, India</text>
+  <rect x="965" y="187" width="157" height="38" rx="19" fill="#18181B" stroke="#3F3F46"/>
+  <circle cx="988" cy="206" r="5" fill="#A78BFA"/>
+  <text x="1003" y="211" fill="#E4E4E7" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">OPEN TO SDE INTERNSHIPS</text>
+</svg>

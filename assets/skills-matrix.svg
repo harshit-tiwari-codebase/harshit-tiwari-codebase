@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title description">
+  <title id="title">Technical skills matrix</title>
+  <desc id="description">Languages, backend and data technologies, frontend technologies, and engineering focus areas.</desc>
+  <rect x="1" y="1" width="1198" height="318" rx="18" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="32" y="42" fill="#FAFAFA" font-size="18" font-weight="700">Tools I use</text>
+    <text x="1168" y="42" text-anchor="end" fill="#A1A1AA" font-size="12">LANGUAGES · FRAMEWORKS · SYSTEMS</text>
+    <path d="M310 66v220M598 66v220M886 66v220" stroke="#3F3F46"/>
+
+    <text x="32" y="87" fill="#A78BFA" font-size="12" font-weight="700" letter-spacing="1.4">LANGUAGES</text>
+    <rect x="32" y="105" width="80" height="32" rx="9" fill="#27272A"/><text x="72" y="126" text-anchor="middle" fill="#FAFAFA" font-size="13">C++</text>
+    <rect x="120" y="105" width="110" height="32" rx="9" fill="#27272A"/><text x="175" y="126" text-anchor="middle" fill="#FAFAFA" font-size="13">TypeScript</text>
+    <rect x="32" y="147" width="110" height="32" rx="9" fill="#27272A"/><text x="87" y="168" text-anchor="middle" fill="#FAFAFA" font-size="13">JavaScript</text>
+    <rect x="150" y="147" width="70" height="32" rx="9" fill="#27272A"/><text x="185" y="168" text-anchor="middle" fill="#FAFAFA" font-size="13">HTML</text>
+    <rect x="32" y="189" width="70" height="32" rx="9" fill="#27272A"/><text x="67" y="210" text-anchor="middle" fill="#FAFAFA" font-size="13">CSS</text>
+
+    <text x="338" y="87" fill="#A78BFA" font-size="12" font-weight="700" letter-spacing="1.4">BACKEND &amp; DATA</text>
+    <rect x="338" y="105" width="90" height="32" rx="9" fill="#27272A"/><text x="383" y="126" text-anchor="middle" fill="#FAFAFA" font-size="13">Node.js</text>
+    <rect x="436" y="105" width="92" height="32" rx="9" fill="#27272A"/><text x="482" y="126" text-anchor="middle" fill="#FAFAFA" font-size="13">Fastify</text>
+    <rect x="338" y="147" width="90" height="32" rx="9" fill="#27272A"/><text x="383" y="168" text-anchor="middle" fill="#FAFAFA" font-size="13">Express</text>
+    <rect x="436" y="147" width="78" height="32" rx="9" fill="#27272A"/><text x="475" y="168" text-anchor="middle" fill="#FAFAFA" font-size="13">Redis</text>
+    <rect x="338" y="189" width="100" height="32" rx="9" fill="#27272A"/><text x="388" y="210" text-anchor="middle" fill="#FAFAFA" font-size="13">MongoDB</text>
+    <rect x="446" y="189" width="70" height="32" rx="9" fill="#27272A"/><text x="481" y="210" text-anchor="middle" fill="#FAFAFA" font-size="13">Lua</text>
+    <rect x="338" y="231" width="84" height="32" rx="9" fill="#27272A"/><text x="380" y="252" text-anchor="middle" fill="#FAFAFA" font-size="13">Docker</text>
+
+    <text x="626" y="87" fill="#A78BFA" font-size="12" font-weight="700" letter-spacing="1.4">FRONTEND &amp; REAL TIME</text>
+    <rect x="626" y="105" width="76" height="32" rx="9" fill="#27272A"/><text x="664" y="126" text-anchor="middle" fill="#FAFAFA" font-size="13">React</text>
+    <rect x="710" y="105" width="70" height="32" rx="9" fill="#27272A"/><text x="745" y="126" text-anchor="middle" fill="#FAFAFA" font-size="13">Vite</text>
+    <rect x="788" y="105" width="80" height="32" rx="9" fill="#27272A"/><text x="828" y="126" text-anchor="middle" fill="#FAFAFA" font-size="13">Three.js</text>
+    <rect x="626" y="147" width="126" height="32" rx="9" fill="#27272A"/><text x="689" y="168" text-anchor="middle" fill="#FAFAFA" font-size="13">Tailwind CSS</text>
+    <rect x="760" y="147" width="108" height="32" rx="9" fill="#27272A"/><text x="814" y="168" text-anchor="middle" fill="#FAFAFA" font-size="13">Socket.IO</text>
+
+    <text x="914" y="87" fill="#A78BFA" font-size="12" font-weight="700" letter-spacing="1.4">ENGINEERING FOCUS</text>
+    <circle cx="923" cy="117" r="4" fill="#8B5CF6"/><text x="938" y="122" fill="#E4E4E7" font-size="14">Concurrency</text>
+    <circle cx="923" cy="153" r="4" fill="#8B5CF6"/><text x="938" y="158" fill="#E4E4E7" font-size="14">Distributed systems</text>
+    <circle cx="923" cy="189" r="4" fill="#8B5CF6"/><text x="938" y="194" fill="#E4E4E7" font-size="14">DSA in C++</text>
+  </g>
+</svg>

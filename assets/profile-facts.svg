@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="122" viewBox="0 0 1200 122" role="img" aria-labelledby="title description">
+  <title id="title">Profile facts</title>
+  <desc id="description">Third-year B.Tech CSIT student at IPS IES Academy, CGPA 9.3 out of 10, based in Madhya Pradesh, India, seeking SDE internships.</desc>
+  <rect x="1" y="1" width="1198" height="120" rx="16" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <path d="M240 22v78M480 22v78M720 22v78M960 22v78" stroke="#3F3F46"/>
+    <text x="120" y="48" text-anchor="middle" fill="#A78BFA" font-size="11" font-weight="700" letter-spacing="1.2">DEGREE</text>
+    <text x="120" y="77" text-anchor="middle" fill="#FAFAFA" font-size="16" font-weight="650">B.Tech CSIT · Year 3</text>
+    <text x="360" y="48" text-anchor="middle" fill="#A78BFA" font-size="11" font-weight="700" letter-spacing="1.2">INSTITUTION</text>
+    <text x="360" y="77" text-anchor="middle" fill="#FAFAFA" font-size="16" font-weight="650">IPS IES Academy</text>
+    <text x="600" y="48" text-anchor="middle" fill="#A78BFA" font-size="11" font-weight="700" letter-spacing="1.2">CGPA</text>
+    <text x="600" y="77" text-anchor="middle" fill="#FAFAFA" font-size="18" font-weight="700">9.3 / 10</text>
+    <text x="840" y="48" text-anchor="middle" fill="#A78BFA" font-size="11" font-weight="700" letter-spacing="1.2">BASED IN</text>
+    <text x="840" y="77" text-anchor="middle" fill="#FAFAFA" font-size="15" font-weight="650">Madhya Pradesh, India</text>
+    <text x="1080" y="48" text-anchor="middle" fill="#A78BFA" font-size="11" font-weight="700" letter-spacing="1.2">TARGET</text>
+    <text x="1080" y="77" text-anchor="middle" fill="#FAFAFA" font-size="15" font-weight="650">SDE internships</text>
+  </g>
+</svg>

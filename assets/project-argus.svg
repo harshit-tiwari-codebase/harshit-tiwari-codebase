@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="318" viewBox="0 0 1020 318" role="img" aria-labelledby="title description">
+  <title id="title">Argus — AI-native API gateway</title>
+  <desc id="description">Atomic Redis rate limiting, non-blocking telemetry, an AI incident copilot, and Docker deployment.</desc>
+  <rect x="1" y="1" width="1018" height="316" rx="18" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <rect x="1" y="1" width="7" height="316" rx="4" fill="#8B5CF6"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="32" y="35" fill="#A78BFA" font-size="11" font-weight="700" letter-spacing="1.5">API GATEWAY</text>
+    <text x="32" y="70" fill="#FAFAFA" font-size="27" font-weight="700">Argus</text>
+    <text x="32" y="99" fill="#D4D4D8" font-size="15">AI-native gateway with atomic Redis rate limiting, asynchronous telemetry,</text>
+    <text x="32" y="120" fill="#D4D4D8" font-size="15">and an AI-powered incident copilot.</text>
+    <g fill="#E4E4E7" font-size="12">
+      <rect x="32" y="139" width="88" height="26" rx="8" fill="#27272A"/><text x="76" y="156" text-anchor="middle">TypeScript</text>
+      <rect x="128" y="139" width="78" height="26" rx="8" fill="#27272A"/><text x="167" y="156" text-anchor="middle">Fastify</text>
+      <rect x="214" y="139" width="70" height="26" rx="8" fill="#27272A"/><text x="249" y="156" text-anchor="middle">Redis</text>
+      <rect x="292" y="139" width="56" height="26" rx="8" fill="#27272A"/><text x="320" y="156" text-anchor="middle">Lua</text>
+      <rect x="356" y="139" width="76" height="26" rx="8" fill="#27272A"/><text x="394" y="156" text-anchor="middle">Docker</text>
+    </g>
+    <circle cx="40" cy="194" r="4" fill="#A78BFA"/><text x="54" y="199" fill="#E4E4E7" font-size="15">Atomic token bucket enforced with Redis Lua scripts</text>
+    <circle cx="40" cy="224" r="4" fill="#A78BFA"/><text x="54" y="229" fill="#E4E4E7" font-size="15">Telemetry runs asynchronously outside the request path</text>
+    <circle cx="40" cy="254" r="4" fill="#A78BFA"/><text x="54" y="259" fill="#E4E4E7" font-size="15">Gemini / Ollama incident diagnostics</text>
+    <circle cx="40" cy="284" r="4" fill="#A78BFA"/><text x="54" y="289" fill="#E4E4E7" font-size="15">Self-hosted deployment with Docker Compose</text>
+  </g>
+</svg>

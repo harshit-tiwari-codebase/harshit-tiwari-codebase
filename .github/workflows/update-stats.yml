@@ -2,13 +2,10 @@ name: Update stats
 
 on:
   schedule:
-    - cron: "17 2 * * *"   # daily, 02:17 UTC
+    - cron: "0 */6 * * *"   # every 6 hours
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "scripts/generate-stats.mjs"
-      - ".github/workflows/update-stats.yml"
 
 permissions:
   contents: write
@@ -30,8 +27,6 @@ jobs:
       - name: Generate stats SVGs
         run: node scripts/generate-stats.mjs
         env:
-          # STATS_TOKEN is optional (a PAT with read:user adds private contributions).
-          # Without it, the default token or public data is used.
           GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
           GH_LOGIN: ${{ github.repository_owner }}
 
@@ -39,11 +34,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/github-stats.svg assets/languages.svg assets/contributions.svg
+          git add assets/stats-overview.svg assets/stats-languages.svg assets/stats-contributions.svg
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "chore: update stats"
+            git commit -m "chore: update stats [skip ci]"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
