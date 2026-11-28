@@ -121,14 +121,6 @@ I treat Data Structures and Algorithms as foundational tools for systems program
 
 ---
 
-## 7. Contribution Graph
-
-<div align="center">
-  <img src="assets/contributions.svg" alt="Annual contribution calendar showing daily commits and activity" width="100%">
-</div>
-
----
-
 ## 8. Education
 
 - **Bachelor of Technology (B.Tech)** in Computer Science &amp; Information Technology (CSIT)  
