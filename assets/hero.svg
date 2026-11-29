@@ -1,27 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-labelledby="title description">
-  <title id="title">Harshit Tiwari — Backend Engineering</title>
-  <desc id="description">Third-year CSIT student focused on backend engineering, concurrency, distributed systems and C++.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Harshit Tiwari — Backend &amp; Systems Engineering</title>
+  <desc id="hero-desc">Third-year B.Tech CSIT student building high-throughput backend systems, distributed architectures, and solving DSA in C++.</desc>
   <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#09090B"/>
-      <stop offset="1" stop-color="#18181B"/>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A0A0F"/>
+      <stop offset="100%" stop-color="#12121A"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#8B5CF6"/>
-      <stop offset="1" stop-color="#A78BFA"/>
+    <linearGradient id="accent-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+      <animate attributeName="x1" values="-1;1" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;2" dur="3s" repeatCount="indefinite"/>
     </linearGradient>
+    <linearGradient id="text-shimmer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E0E7FF"/>
+      <stop offset="40%" stop-color="#C7D2FE"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#C7D2FE"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+      <animate attributeName="x1" values="-1;2" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;3" dur="4s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="orb1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="1200" height="270" rx="20" fill="url(#background)"/>
-  <circle cx="1070" cy="68" r="152" fill="#8B5CF6" opacity=".09"/>
-  <circle cx="1128" cy="36" r="78" fill="none" stroke="#A78BFA" stroke-opacity=".3" stroke-width="1"/>
-  <circle cx="1128" cy="36" r="108" fill="none" stroke="#A78BFA" stroke-opacity=".18" stroke-width="1"/>
-  <path d="M845 222h290M900 236h230" stroke="#8B5CF6" stroke-opacity=".32" stroke-width="2"/>
-  <rect x="54" y="46" width="8" height="164" rx="4" fill="url(#accent)"/>
-  <text x="88" y="73" fill="#A78BFA" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3">HARSHIT TIWARI  /  BACKEND ENGINEERING</text>
-  <text x="84" y="139" fill="#FAFAFA" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="750">Systems that stay correct</text>
-  <text x="88" y="181" fill="#D4D4D8" font-family="Segoe UI, Arial, sans-serif" font-size="22">Concurrency · Distributed systems · DSA in C++</text>
-  <text x="88" y="218" fill="#A1A1AA" font-family="Segoe UI, Arial, sans-serif" font-size="16">B.Tech CSIT · IPS IES Academy · Madhya Pradesh, India</text>
-  <rect x="965" y="187" width="157" height="38" rx="19" fill="#18181B" stroke="#3F3F46"/>
-  <circle cx="988" cy="206" r="5" fill="#A78BFA"/>
-  <text x="1003" y="211" fill="#E4E4E7" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">OPEN TO SDE INTERNSHIPS</text>
+
+  <!-- Background -->
+  <rect width="1200" height="300" rx="20" fill="url(#bg-grad)"/>
+
+  <!-- Animated orbs -->
+  <circle cx="1050" cy="80" r="180" fill="url(#orb1)">
+    <animate attributeName="cx" values="1050;1080;1050" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="80;100;80" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="150" cy="250" r="120" fill="url(#orb2)">
+    <animate attributeName="cx" values="150;180;150" dur="7s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="250;230;250" dur="5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Decorative grid dots -->
+  <g opacity="0.08" fill="#8B5CF6">
+    <circle cx="900" cy="40" r="1.5"/><circle cx="920" cy="40" r="1.5"/><circle cx="940" cy="40" r="1.5"/><circle cx="960" cy="40" r="1.5"/><circle cx="980" cy="40" r="1.5"/><circle cx="1000" cy="40" r="1.5"/>
+    <circle cx="900" cy="60" r="1.5"/><circle cx="920" cy="60" r="1.5"/><circle cx="940" cy="60" r="1.5"/><circle cx="960" cy="60" r="1.5"/><circle cx="980" cy="60" r="1.5"/><circle cx="1000" cy="60" r="1.5"/>
+    <circle cx="900" cy="80" r="1.5"/><circle cx="920" cy="80" r="1.5"/><circle cx="940" cy="80" r="1.5"/><circle cx="960" cy="80" r="1.5"/><circle cx="980" cy="80" r="1.5"/><circle cx="1000" cy="80" r="1.5"/>
+    <circle cx="900" cy="100" r="1.5"/><circle cx="920" cy="100" r="1.5"/><circle cx="940" cy="100" r="1.5"/><circle cx="960" cy="100" r="1.5"/><circle cx="980" cy="100" r="1.5"/><circle cx="1000" cy="100" r="1.5"/>
+  </g>
+
+  <!-- Animated accent bar -->
+  <rect x="54" y="50" width="6" height="180" rx="3" fill="url(#accent-grad)" filter="url(#glow)"/>
+
+  <!-- Terminal cursor blinking -->
+  <rect x="84" y="52" width="2" height="16" fill="#8B5CF6" opacity="0.8">
+    <animate attributeName="opacity" values="0.8;0;0.8" dur="1.2s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Top label with typing effect -->
+  <text x="94" y="66" fill="#A78BFA" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace" font-size="13" font-weight="600" letter-spacing="2.5">
+    HARSHIT TIWARI  ·  BACKEND &amp; SYSTEMS ENGINEERING
+    <animate attributeName="opacity" values="0;1" dur="0.6s" fill="freeze"/>
+  </text>
+
+  <!-- Main headline with shimmer -->
+  <text x="84" y="140" fill="url(#text-shimmer)" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="52" font-weight="800" letter-spacing="-1">
+    Systems that scale
+  </text>
+
+  <!-- Subtitle -->
+  <text x="88" y="182" fill="#CBD5E1" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="400" letter-spacing="0.3">
+    Concurrency · Distributed Systems · High-Throughput APIs · DSA in C++
+  </text>
+
+  <!-- Bottom info -->
+  <text x="88" y="222" fill="#64748B" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="500">
+    B.Tech CSIT · IPS IES Academy · Madhya Pradesh, India · CGPA 9.3/10
+  </text>
+
+  <!-- Status badge with pulse -->
+  <g transform="translate(920, 192)">
+    <rect width="200" height="42" rx="21" fill="#1E1B4B" stroke="#312E81" stroke-width="1.5"/>
+    <circle cx="22" cy="21" r="5" fill="#34D399">
+      <animate attributeName="r" values="5;6;5" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0.6;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="22" cy="21" r="9" fill="none" stroke="#34D399" stroke-width="1" opacity="0.3">
+      <animate attributeName="r" values="9;13;9" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0;0.3" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="38" y="26" fill="#E2E8F0" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="600">OPEN TO WORK  ✦  SDE</text>
+  </g>
+
+  <!-- Decorative floating particles -->
+  <circle cx="1100" cy="140" r="2" fill="#8B5CF6" opacity="0.4">
+    <animate attributeName="cy" values="140;120;140" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1140" cy="180" r="1.5" fill="#6366F1" opacity="0.3">
+    <animate attributeName="cy" values="180;160;180" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1060" cy="200" r="1" fill="#A78BFA" opacity="0.5">
+    <animate attributeName="cy" values="200;185;200" dur="5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Bottom border accent -->
+  <rect x="84" y="258" width="400" height="2" rx="1" fill="url(#accent-grad)" opacity="0.3"/>
+  <rect x="84" y="258" width="120" height="2" rx="1" fill="#8B5CF6" opacity="0.6">
+    <animate attributeName="width" values="120;200;120" dur="3s" repeatCount="indefinite"/>
+  </rect>
 </svg>

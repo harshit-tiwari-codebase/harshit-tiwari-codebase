@@ -1,23 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="318" viewBox="0 0 1020 318" role="img" aria-labelledby="title description">
-  <title id="title">macOS Portfolio — interactive developer desktop</title>
-  <desc id="description">macOS-inspired portfolio with desktop apps, a terminal, GitHub Explorer, and English-Hindi language support.</desc>
-  <rect x="1" y="1" width="1018" height="316" rx="18" fill="#18181B" stroke="#27272A" stroke-width="2"/>
-  <rect x="1" y="1" width="7" height="316" rx="4" fill="#8B5CF6"/>
-  <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="32" y="35" fill="#A78BFA" font-size="11" font-weight="700" letter-spacing="1.5">INTERACTIVE DEVELOPER PORTFOLIO</text>
-    <text x="32" y="70" fill="#FAFAFA" font-size="27" font-weight="700">macOS Portfolio</text>
-    <text x="32" y="99" fill="#D4D4D8" font-size="15">A macOS-inspired developer portfolio with a desktop-style interface</text>
-    <text x="32" y="120" fill="#D4D4D8" font-size="15">and interactive apps for exploring projects and work.</text>
-    <g fill="#E4E4E7" font-size="12">
-      <rect x="32" y="139" width="88" height="26" rx="8" fill="#27272A"/><text x="76" y="156" text-anchor="middle">JavaScript</text>
-      <rect x="128" y="139" width="70" height="26" rx="8" fill="#27272A"/><text x="163" y="156" text-anchor="middle">React</text>
-      <rect x="206" y="139" width="62" height="26" rx="8" fill="#27272A"/><text x="237" y="156" text-anchor="middle">Vite</text>
-      <rect x="276" y="139" width="108" height="26" rx="8" fill="#27272A"/><text x="330" y="156" text-anchor="middle">Tailwind CSS</text>
-      <rect x="392" y="139" width="126" height="26" rx="8" fill="#27272A"/><text x="455" y="156" text-anchor="middle">Framer Motion</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="290" viewBox="0 0 495 290" role="img" aria-labelledby="m-t m-d">
+  <title id="m-t">macOS Portfolio — Interactive Developer Desktop</title>
+  <desc id="m-d">macOS-inspired portfolio with desktop apps, terminal, GitHub Explorer, bilingual support.</desc>
+  <defs>
+    <linearGradient id="m-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F0F1A"/><stop offset="100%" stop-color="#12121E"/>
+    </linearGradient>
+    <linearGradient id="m-accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="493" height="288" rx="16" fill="url(#m-bg)" stroke="#1E1B4B" stroke-width="1.5"/>
+  <rect x="1" y="1" width="5" height="288" rx="3" fill="url(#m-accent)"/>
+  <g font-family="'Inter','Segoe UI',system-ui,sans-serif">
+    <text x="28" y="30" fill="#818CF8" font-size="10" font-weight="700" letter-spacing="1.5">INTERACTIVE PORTFOLIO</text>
+    <text x="28" y="58" fill="#F1F5F9" font-size="22" font-weight="800">macOS Portfolio</text>
+    <text x="28" y="80" fill="#94A3B8" font-size="13">macOS-inspired developer portfolio with desktop</text>
+    <text x="28" y="97" fill="#94A3B8" font-size="13">interface and interactive apps.</text>
+    <g font-size="11" fill="#C7D2FE">
+      <rect x="28" y="112" width="78" height="24" rx="7" fill="#1E1B4B" stroke="#312E81" stroke-width="1"/><text x="67" y="128" text-anchor="middle">JavaScript</text>
+      <rect x="114" y="112" width="56" height="24" rx="7" fill="#1E1B4B" stroke="#312E81" stroke-width="1"/><text x="142" y="128" text-anchor="middle">React</text>
+      <rect x="178" y="112" width="52" height="24" rx="7" fill="#1E1B4B" stroke="#312E81" stroke-width="1"/><text x="204" y="128" text-anchor="middle">Vite</text>
+      <rect x="238" y="112" width="96" height="24" rx="7" fill="#1E1B4B" stroke="#312E81" stroke-width="1"/><text x="286" y="128" text-anchor="middle">Tailwind CSS</text>
+      <rect x="342" y="112" width="110" height="24" rx="7" fill="#1E1B4B" stroke="#312E81" stroke-width="1"/><text x="397" y="128" text-anchor="middle">Framer Motion</text>
     </g>
-    <circle cx="40" cy="194" r="4" fill="#A78BFA"/><text x="54" y="199" fill="#E4E4E7" font-size="15">Desktop-style apps and draggable windows</text>
-    <circle cx="40" cy="224" r="4" fill="#A78BFA"/><text x="54" y="229" fill="#E4E4E7" font-size="15">Interactive terminal and GitHub Explorer</text>
-    <circle cx="40" cy="254" r="4" fill="#A78BFA"/><text x="54" y="259" fill="#E4E4E7" font-size="15">English and Hindi language toggle</text>
-    <circle cx="40" cy="284" r="4" fill="#A78BFA"/><text x="54" y="289" fill="#E4E4E7" font-size="15">Project browser, résumé viewer, and notes app</text>
+    <circle cx="38" cy="164" r="3" fill="#7C3AED"/><text x="50" y="168" fill="#CBD5E1" font-size="13">Desktop-style draggable windows</text>
+    <circle cx="38" cy="192" r="3" fill="#7C3AED"/><text x="50" y="196" fill="#CBD5E1" font-size="13">Interactive terminal &amp; GitHub Explorer</text>
+    <circle cx="38" cy="220" r="3" fill="#7C3AED"/><text x="50" y="224" fill="#CBD5E1" font-size="13">English / Hindi language toggle</text>
+    <circle cx="38" cy="248" r="3" fill="#7C3AED"/><text x="50" y="252" fill="#CBD5E1" font-size="13">Project browser, résumé viewer, notes</text>
   </g>
 </svg>

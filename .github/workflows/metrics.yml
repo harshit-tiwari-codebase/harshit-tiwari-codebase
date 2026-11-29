@@ -2,7 +2,7 @@ name: Metrics
 
 on:
   schedule:
-    - cron: "0 */6 * * *" # Run every 6 hours
+    - cron: "0 */6 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -24,33 +24,38 @@ jobs:
           base: header, activity, community, repositories, metadata
           base_indepth: yes
           config_timezone: Asia/Kolkata
-          
+          config_display: large
+
           # Isometric 3D Contribution Calendar
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
-          
+
           # Coding habits & commit activity
           plugin_habits: yes
           plugin_habits_from: 200
           plugin_habits_days: 14
           plugin_habits_facts: yes
           plugin_habits_charts: yes
-          
+
           # Languages breakdown
           plugin_languages: yes
           plugin_languages_sections: most-used
           plugin_languages_details: bytes-size, percentage
           plugin_languages_limit: 8
-          
+
           # Mastered technologies icons
           plugin_topics: yes
           plugin_topics_limit: 15
           plugin_topics_mode: icons
-          
+
           # PageSpeed Insights
           plugin_pagespeed: yes
           plugin_pagespeed_url: https://harshit-tiwari-gamma.vercel.app
-          
+
+          # Notable contributions
+          plugin_notable: yes
+          plugin_notable_from: organization
+
           filename: assets/github-metrics.svg
           output_action: commit
           committer_message: "chore: update GitHub metrics dashboard [skip ci]"
