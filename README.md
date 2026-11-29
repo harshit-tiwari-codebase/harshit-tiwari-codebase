@@ -36,31 +36,29 @@
 
 <br/>
 
-## 📊 Live GitHub Activity
+## 📊 Live GitHub Metrics & Activity
 
 <div align="center">
-  <a href="https://github.com/harshit-tiwari-codebase">
-    <img src="https://github-readme-stats.vercel.app/api?username=harshit-tiwari-codebase&show_icons=true&theme=tokyonight&bg_color=0A0A0F&title_color=818CF8&icon_color=8B5CF6&text_color=CBD5E1&border_color=1E1B4B&hide_border=false&include_all_commits=true&count_private=true&ring_color=8B5CF6" width="49%" alt="GitHub Stats"/>
-  </a>
-  <a href="https://github.com/harshit-tiwari-codebase">
-    <img src="https://github-readme-streak-stats.herokuapp.com/?user=harshit-tiwari-codebase&theme=tokyonight&background=0A0A0F&ring=8B5CF6&fire=A78BFA&currStreakLabel=818CF8&sideLabels=CBD5E1&currStreakNum=F1F5F9&sideNums=F1F5F9&dates=64748B&border=1E1B4B" width="49%" alt="GitHub Streak"/>
-  </a>
+  <img src="assets/github-metrics.svg" width="100%" alt="Harshit Tiwari — Real-time GitHub Metrics Dashboard with 3D Isometric Contributions, Multi-repo Activity, Commit Streaks, and Language Breakdown">
 </div>
 
 <br/>
 
 <div align="center">
-  <a href="https://github.com/harshit-tiwari-codebase">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=harshit-tiwari-codebase&layout=compact&theme=tokyonight&bg_color=0A0A0F&title_color=818CF8&text_color=CBD5E1&border_color=1E1B4B&hide_border=false&langs_count=8" width="49%" alt="Top Languages"/>
-  </a>
-  <a href="https://github.com/harshit-tiwari-codebase">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=harshit-tiwari-codebase&bg_color=0A0A0F&color=818CF8&line=8B5CF6&point=A78BFA&area=true&area_color=8B5CF6&hide_border=false&custom_title=Contribution%20Graph" width="49%" alt="Activity Graph"/>
-  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/github-contribution-grid-snake-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/github-contribution-grid-snake.svg">
+    <img alt="GitHub Contribution Snake Animation" src="assets/github-contribution-grid-snake-dark.svg" width="100%">
+  </picture>
 </div>
 
 <br/>
 
-> *Live stats powered by [github-readme-stats](https://github.com/anuraghazra/github-readme-stats), [streak-stats](https://github.com/DenverCoder1/github-readme-streak-stats), and [activity-graph](https://github.com/Ashutosh00710/github-readme-activity-graph). These update automatically — no stale SVGs.*
+<div align="center">
+  <img src="assets/stats-contributions.svg" width="100%" alt="Annual Contribution Heatmap Calendar">
+</div>
+
+> *Metrics and contributions are continuously synchronized directly from the GitHub GraphQL API via automated GitHub Actions (`.github/workflows/metrics.yml`, `.github/workflows/snake.yml`).*
 
 ---
 
@@ -117,16 +115,6 @@
   | **[macOS Portfolio](https://github.com/harshit-tiwari-codebase/macos-dev-portfolio)** | Desktop-grade portfolio simulating an OS interface | React, Tailwind, Framer Motion | Dynamic window mgmt, draggable UI, terminal emulator | [GitHub](https://github.com/harshit-tiwari-codebase/macos-dev-portfolio) · [Live](https://harshit-tiwari-gamma.vercel.app) |
   | **[Emotify](https://github.com/harshit-tiwari-codebase/emotify)** | Real-time emotion detection → audio playlists | React, Express, MongoDB, MediaPipe, Gemini AI | Client-side facial tracking, generative AI genre mapping | [GitHub](https://github.com/harshit-tiwari-codebase/emotify) |
 </details>
-
----
-
-## 📈 Contribution Calendar
-
-<div align="center">
-  <img src="assets/github-metrics.svg" width="100%" alt="GitHub Metrics Dashboard — isometric 3D contributions, coding habits, language breakdown, and PageSpeed insights">
-</div>
-
-> *Metrics dashboard powered by [lowlighter/metrics](https://github.com/lowlighter/metrics). Refreshed every 6 hours via [GitHub Actions](.github/workflows/metrics.yml).*
 
 ---
 

@@ -35,7 +35,7 @@ const GRAPHQL_QUERY = `query($login:String!,$after:String){
         weeks{contributionDays{date contributionCount}}
       }
     }
-    repositories(first:25,after:$after,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){
+    repositories(first:50,after:$after,ownerAffiliations:[OWNER,COLLABORATOR],isFork:false){
       totalCount
       pageInfo{hasNextPage endCursor}
       nodes{
