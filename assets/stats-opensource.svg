@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="228" viewBox="0 0 1000 228" role="img" aria-labelledby="title description">
+  <title id="title">Open-source contributions</title>
+  <desc id="description">External PRs: 4. External issues: 0. PR reviews: 0. External repos: 2</desc>
+  <rect x="1" y="1" width="998" height="226" rx="18" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"><text x="32" y="42" fill="#FAFAFA" font-size="19" font-weight="700">Open-source contributions</text>
+  <text x="968" y="42" fill="#A1A1AA" font-size="12" text-anchor="end">updated 2026-12-03</text>
+<rect x="32" y="71" width="220" height="58" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="50" y="99" fill="#A78BFA" font-size="23" font-weight="700">4</text>
+  <text x="50" y="119" fill="#A1A1AA" font-size="12">External PRs</text>
+<rect x="270" y="71" width="220" height="58" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="288" y="99" fill="#A78BFA" font-size="23" font-weight="700">0</text>
+  <text x="288" y="119" fill="#A1A1AA" font-size="12">External issues</text>
+<rect x="508" y="71" width="220" height="58" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="526" y="99" fill="#A78BFA" font-size="23" font-weight="700">0</text>
+  <text x="526" y="119" fill="#A1A1AA" font-size="12">PR reviews</text>
+<rect x="746" y="71" width="220" height="58" rx="12" fill="#09090B" stroke="#27272A"/>
+  <text x="764" y="99" fill="#A78BFA" font-size="23" font-weight="700">2</text>
+  <text x="764" y="119" fill="#A1A1AA" font-size="12">External repos</text>
+  <text x="32" y="156" fill="#A1A1AA" font-size="12" font-weight="600">External repositories contributed to</text>
+<rect x="32" y="170" width="459" height="50" rx="10" fill="#09090B" stroke="#27272A"/>
+  <circle cx="50" cy="195" r="4" fill="#8B5CF6"/>
+  <text x="64" y="191" fill="#FAFAFA" font-size="13" font-weight="600">Haseeb-MernStack/commune</text>
+  <text x="64" y="209" fill="#A1A1AA" font-size="11">3 PRs</text>
+<rect x="509" y="170" width="459" height="50" rx="10" fill="#09090B" stroke="#27272A"/>
+  <circle cx="527" cy="195" r="4" fill="#8B5CF6"/>
+  <text x="541" y="191" fill="#FAFAFA" font-size="13" font-weight="600">idurar/idurar-erp-crm</text>
+  <text x="541" y="209" fill="#A1A1AA" font-size="11">1 PR</text></g>
+</svg>

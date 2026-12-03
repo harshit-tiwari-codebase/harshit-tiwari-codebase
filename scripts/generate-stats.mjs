@@ -30,6 +30,21 @@ const GRAPHQL_QUERY = `query($login:String!,$after:String){
     followers{totalCount}
     contributionsCollection{
       totalCommitContributions
+      totalPullRequestContributions
+      totalPullRequestReviewContributions
+      totalIssueContributions
+      pullRequestContributionsByRepository(maxRepositories:100){
+        repository{nameWithOwner isPrivate stargazerCount owner{login} primaryLanguage{name}}
+        contributions{totalCount}
+      }
+      issueContributionsByRepository(maxRepositories:100){
+        repository{nameWithOwner isPrivate stargazerCount owner{login} primaryLanguage{name}}
+        contributions{totalCount}
+      }
+      commitContributionsByRepository(maxRepositories:100){
+        repository{nameWithOwner isPrivate stargazerCount owner{login} primaryLanguage{name}}
+        contributions{totalCount}
+      }
       contributionCalendar{
         totalContributions
         weeks{contributionDays{date contributionCount}}
@@ -89,6 +104,26 @@ function addLanguages(target, pairs) {
   }
 }
 
+function mergeExternalRepoContributions(target, entries, field) {
+  const loginLower = LOGIN.toLowerCase();
+  for (const entry of entries || []) {
+    const repo = entry.repository;
+    if (!repo || repo.isPrivate || repo.owner?.login?.toLowerCase() === loginLower) continue;
+    const key = repo.nameWithOwner;
+    if (!target.has(key)) {
+      target.set(key, {
+        name: key,
+        stars: repo.stargazerCount || 0,
+        language: repo.primaryLanguage?.name || "",
+        prs: 0,
+        issues: 0,
+        commits: 0,
+      });
+    }
+    target.get(key)[field] += entry.contributions?.totalCount || 0;
+  }
+}
+
 async function fromGraphQL() {
   let after = null;
   let userData;
@@ -115,13 +150,30 @@ async function fromGraphQL() {
     addLanguages(langs, repo.languages.edges.map(({ node, size }) => [node.name, size]));
   }
 
-  const calendar = userData.contributionsCollection.contributionCalendar;
+  const cc = userData.contributionsCollection;
+  const calendar = cc.contributionCalendar;
+  const externalMap = new Map();
+  mergeExternalRepoContributions(externalMap, cc.pullRequestContributionsByRepository, "prs");
+  mergeExternalRepoContributions(externalMap, cc.issueContributionsByRepository, "issues");
+  mergeExternalRepoContributions(externalMap, cc.commitContributionsByRepository, "commits");
+
+  const externalRepos = [...externalMap.values()].sort(
+    (a, b) => (b.prs + b.issues + b.commits) - (a.prs + a.issues + a.commits) || b.stars - a.stars,
+  );
+
   return {
     source: "GraphQL",
     followers: userData.followers.totalCount,
     repoCount: userData.repositories.totalCount,
     stars: repos.reduce((total, repo) => total + repo.stargazerCount, 0),
     total: calendar.totalContributions,
+    totalPrs: cc.totalPullRequestContributions || 0,
+    totalReviews: cc.totalPullRequestReviewContributions || 0,
+    totalIssues: cc.totalIssueContributions || 0,
+    externalPrs: externalRepos.reduce((sum, r) => sum + r.prs, 0),
+    externalIssues: externalRepos.reduce((sum, r) => sum + r.issues, 0),
+    externalCommits: externalRepos.reduce((sum, r) => sum + r.commits, 0),
+    externalRepos,
     days: calendar.weeks.flatMap((week) => week.contributionDays),
     langs,
   };
@@ -179,11 +231,60 @@ function parseContributionCalendar(html) {
   return { total, days };
 }
 
+function mergeSearchItems(target, items, field) {
+  for (const item of items || []) {
+    const repoName = item.repository_url?.replace("https://api.github.com/repos/", "");
+    if (!repoName) continue;
+    if (!target.has(repoName)) {
+      target.set(repoName, { name: repoName, stars: 0, language: "", prs: 0, issues: 0, commits: 0 });
+    }
+    target.get(repoName)[field] += 1;
+  }
+}
+
+async function fetchPublicOpenSourceStats(headers) {
+  try {
+    const [extPrs, extIssues, allPrs, allIssues] = await Promise.all([
+      requestJson(`https://api.github.com/search/issues?q=author:${LOGIN}+type:pr+-user:${LOGIN}&per_page=100`, headers),
+      requestJson(`https://api.github.com/search/issues?q=author:${LOGIN}+type:issue+-user:${LOGIN}&per_page=100`, headers),
+      requestJson(`https://api.github.com/search/issues?q=author:${LOGIN}+type:pr&per_page=1`, headers),
+      requestJson(`https://api.github.com/search/issues?q=author:${LOGIN}+type:issue&per_page=1`, headers),
+    ]);
+    const externalMap = new Map();
+    mergeSearchItems(externalMap, extPrs.items, "prs");
+    mergeSearchItems(externalMap, extIssues.items, "issues");
+    const externalRepos = [...externalMap.values()].sort(
+      (a, b) => (b.prs + b.issues) - (a.prs + a.issues),
+    );
+    return {
+      totalPrs: allPrs.total_count || 0,
+      totalReviews: 0,
+      totalIssues: allIssues.total_count || 0,
+      externalPrs: extPrs.total_count || 0,
+      externalIssues: extIssues.total_count || 0,
+      externalCommits: 0,
+      externalRepos,
+    };
+  } catch (error) {
+    console.warn(`Open-source search fallback unavailable (${error.message}).`);
+    return {
+      totalPrs: 0,
+      totalReviews: 0,
+      totalIssues: 0,
+      externalPrs: 0,
+      externalIssues: 0,
+      externalCommits: 0,
+      externalRepos: [],
+    };
+  }
+}
+
 async function fromPublicApis() {
   const headers = TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {};
-  const [user, repos] = await Promise.all([
+  const [user, repos, openSource] = await Promise.all([
     requestJson(`https://api.github.com/users/${LOGIN}`, headers),
     fetchAllOwnedPublicRepos(headers),
+    fetchPublicOpenSourceStats(headers),
   ]);
   const langs = {};
 
@@ -209,6 +310,7 @@ async function fromPublicApis() {
     repoCount: repos.length,
     stars: repos.reduce((sum, repo) => sum + repo.stargazers_count, 0),
     total: calendar.total,
+    ...openSource,
     days: calendar.days,
     langs,
   };
@@ -246,13 +348,19 @@ function overviewSvg(data, date) {
     ["Stars on owned public repos", data.stars],
     ["Followers", data.followers],
     ["Contributions · last year", data.total],
+    ["Pull requests", data.totalPrs || 0],
+    ["Issues & PR reviews", (data.totalIssues || 0) + (data.totalReviews || 0)],
   ];
-  const positions = [[32, 102], [520, 102], [32, 178], [520, 178]];
+  const cardWidth = 300;
+  const gap = 18;
   const body = [
     heading("GitHub overview", date, 1000),
     ...metrics.map(([label, value], index) => {
-      const [x, y] = positions[index];
-      return `<rect x="${x}" y="${y - 31}" width="448" height="58" rx="12" fill="${COLORS.bg}" stroke="${COLORS.border}"/>
+      const col = index % 3;
+      const row = Math.floor(index / 3);
+      const x = 32 + col * (cardWidth + gap);
+      const y = 102 + row * 76;
+      return `<rect x="${x}" y="${y - 31}" width="${cardWidth}" height="58" rx="12" fill="${COLORS.bg}" stroke="${COLORS.border}"/>
   <text x="${x + 18}" y="${y - 3}" fill="${COLORS.text}" font-size="23" font-weight="700">${number(value)}</text>
   <text x="${x + 18}" y="${y + 17}" fill="${COLORS.muted}" font-size="12">${escape(label)}</text>`;
     }),
@@ -262,6 +370,59 @@ function overviewSvg(data, date) {
     238,
     "GitHub overview",
     metrics.map(([label, value]) => `${label}: ${number(value)}`).join(". "),
+    body,
+  );
+}
+
+function openSourceSvg(data, date) {
+  const summary = [
+    ["External PRs", data.externalPrs || 0],
+    ["External issues", data.externalIssues || 0],
+    ["PR reviews", data.totalReviews || 0],
+    ["External repos", (data.externalRepos || []).length],
+  ];
+  const cardWidth = 220;
+  const gap = 18;
+  let body = heading("Open-source contributions", date, 1000);
+
+  summary.forEach(([label, value], index) => {
+    const x = 32 + index * (cardWidth + gap);
+    const y = 102;
+    body += `\n<rect x="${x}" y="${y - 31}" width="${cardWidth}" height="58" rx="12" fill="${COLORS.bg}" stroke="${COLORS.border}"/>
+  <text x="${x + 18}" y="${y - 3}" fill="${COLORS.accentLight}" font-size="23" font-weight="700">${number(value)}</text>
+  <text x="${x + 18}" y="${y + 17}" fill="${COLORS.muted}" font-size="12">${escape(label)}</text>`;
+  });
+
+  const repos = (data.externalRepos || []).slice(0, 6);
+  let height = 186;
+  if (repos.length > 0) {
+    const repoRows = Math.ceil(repos.length / 2);
+    height = 166 + repoRows * 62;
+    body += `\n  <text x="32" y="156" fill="${COLORS.muted}" font-size="12" font-weight="600">External repositories contributed to</text>`;
+    repos.forEach((repo, index) => {
+      const col = index % 2;
+      const row = Math.floor(index / 2);
+      const x = 32 + col * 477;
+      const y = 170 + row * 62;
+      const parts = [];
+      if (repo.prs) parts.push(`${number(repo.prs)} PR${repo.prs === 1 ? "" : "s"}`);
+      if (repo.issues) parts.push(`${number(repo.issues)} issue${repo.issues === 1 ? "" : "s"}`);
+      if (repo.commits) parts.push(`${number(repo.commits)} commit${repo.commits === 1 ? "" : "s"}`);
+      const detail = parts.join(" · ") || "Contributor";
+      body += `\n<rect x="${x}" y="${y}" width="459" height="50" rx="10" fill="${COLORS.bg}" stroke="${COLORS.border}"/>
+  <circle cx="${x + 18}" cy="${y + 25}" r="4" fill="${COLORS.accent}"/>
+  <text x="${x + 32}" y="${y + 21}" fill="${COLORS.text}" font-size="13" font-weight="600">${escape(repo.name)}</text>
+  <text x="${x + 32}" y="${y + 39}" fill="${COLORS.muted}" font-size="11">${escape(detail)}</text>`;
+    });
+  } else {
+    body += `\n  <text x="32" y="162" fill="${COLORS.muted}" font-size="12">External PRs, issues, and repository contributions appear here automatically when recorded.</text>`;
+  }
+
+  return svgDocument(
+    1000,
+    height,
+    "Open-source contributions",
+    summary.map(([label, value]) => `${label}: ${number(value)}`).join(". "),
     body,
   );
 }
@@ -364,6 +525,7 @@ async function main() {
   const date = updated();
   const files = new Map([
     ["stats-overview.svg", overviewSvg(data, date)],
+    ["stats-opensource.svg", openSourceSvg(data, date)],
     ["stats-languages.svg", languagesSvg(data, date)],
     ["stats-contributions.svg", contributionsSvg(data, date)],
   ]);
@@ -373,7 +535,7 @@ async function main() {
     writeFileSync(join(OUT, name), content, "utf8");
   }
   console.log(
-    `source=${data.source} followers=${data.followers} publicRepos=${data.repoCount} stars=${data.stars} contributions=${data.total}`,
+    `source=${data.source} followers=${data.followers} publicRepos=${data.repoCount} stars=${data.stars} contributions=${data.total} externalPrs=${data.externalPrs || 0} externalIssues=${data.externalIssues || 0} externalRepos=${(data.externalRepos || []).length}`,
   );
   console.log(`languages=${Object.keys(data.langs).join(", ") || "none reported"}`);
   console.log(`updated=${date}`);

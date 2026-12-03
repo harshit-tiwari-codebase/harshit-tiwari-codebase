@@ -39,17 +39,19 @@
 ## 📊 Live GitHub Metrics & Activity
 
 <div align="center">
-  <img src="assets/github-metrics.svg" width="100%" alt="Harshit Tiwari — Real-time GitHub Metrics Dashboard with 3D Isometric Contributions, Multi-repo Activity, Commit Streaks, and Language Breakdown">
+  <img src="assets/github-metrics.svg" width="100%" alt="Harshit Tiwari — Real-time GitHub Metrics Dashboard with 3D Isometric Contributions, Notable Open-Source Contributions, Follow-up PRs & Issues, Multi-repo Activity, and Language Breakdown">
 </div>
 
 <br/>
 
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/github-contribution-grid-snake.svg">
-    <img alt="GitHub Contribution Snake Animation" src="assets/github-contribution-grid-snake-dark.svg" width="100%">
-  </picture>
+  <img src="assets/stats-overview.svg" width="100%" alt="GitHub Overview Stats: Repositories, Stars, Followers, Contributions, Pull Requests, and Issues & Reviews">
+</div>
+
+<br/>
+
+<div align="center">
+  <img src="assets/stats-opensource.svg" width="100%" alt="Open-Source Contributions: External PRs, External Issues, PR Reviews, and External Repositories">
 </div>
 
 <br/>
@@ -58,7 +60,7 @@
   <img src="assets/stats-contributions.svg" width="100%" alt="Annual Contribution Heatmap Calendar">
 </div>
 
-> *Metrics and contributions are continuously synchronized directly from the GitHub GraphQL API via automated GitHub Actions (`.github/workflows/metrics.yml`, `.github/workflows/snake.yml`).*
+> *Metrics and contributions are continuously synchronized directly from the GitHub GraphQL API via automated GitHub Actions (`.github/workflows/metrics.yml`, `.github/workflows/update-stats.yml`).*
 
 ---
 
