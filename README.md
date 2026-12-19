@@ -100,8 +100,6 @@
   <a href="https://github.com/harshit-tiwari-codebase/VerifAi"><img src="assets/project-verifai.svg" width="49%" alt="VerifAI: developer challenge platform with sandboxed execution and AI code reviews"></a>
   <a href="https://github.com/harshit-tiwari-codebase/Nexora"><img src="assets/project-nexora.svg" width="49%" alt="Nexora: AI workspace with real-time chat, email drafting, and Three.js landing"></a>
   <a href="https://github.com/harshit-tiwari-codebase/pixlify-mern"><img src="assets/project-pixlify.svg" width="49%" alt="Pixlify: MERN social app with profiles, posts, likes, comments, and Redis caching"></a>
-  <a href="https://github.com/harshit-tiwari-codebase/macos-dev-portfolio"><img src="assets/project-macos-portfolio.svg" width="49%" alt="macOS Portfolio: interactive desktop-style portfolio with terminal and bilingual support"></a>
-  <a href="https://github.com/harshit-tiwari-codebase/emotify"><img src="assets/project-emotify.svg" width="49%" alt="Emotify: music experience with facial expression detection and mood-based playlists"></a>
 </div>
 
 <details>
@@ -114,8 +112,6 @@
   | **[VerifAI](https://github.com/harshit-tiwari-codebase/VerifAi)** | Automated developer code evaluation under test conditions | React, Node, Express, MongoDB, Redis, Bull, Judge0 | Async job pipeline, sandboxed remote validation, Ollama LLM scoring | [GitHub](https://github.com/harshit-tiwari-codebase/VerifAi) · [Live](https://verif-ai-six.vercel.app) |
   | **[Nexora](https://github.com/harshit-tiwari-codebase/Nexora)** | Real-time AI collaborative workspace | React 19, Vite, Tailwind, Express, Socket.IO, Docker | Full-duplex WebSocket, decoupled microservices, Dockerized | [GitHub](https://github.com/harshit-tiwari-codebase/Nexora) · [Live](https://nexora-kappa-gules.vercel.app) |
   | **[Pixlify](https://github.com/harshit-tiwari-codebase/pixlify-mern)** | High-interaction social app with personalized feeds | React, Node, Express, MongoDB, Redis, ImageKit | Redis caching, normalized schemas, media pipeline | [GitHub](https://github.com/harshit-tiwari-codebase/pixlify-mern) |
-  | **[macOS Portfolio](https://github.com/harshit-tiwari-codebase/macos-dev-portfolio)** | Desktop-grade portfolio simulating an OS interface | React, Tailwind, Framer Motion | Dynamic window mgmt, draggable UI, terminal emulator | [GitHub](https://github.com/harshit-tiwari-codebase/macos-dev-portfolio) · [Live](https://harshit-tiwari-gamma.vercel.app) |
-  | **[Emotify](https://github.com/harshit-tiwari-codebase/emotify)** | Real-time emotion detection → audio playlists | React, Express, MongoDB, MediaPipe, Gemini AI | Client-side facial tracking, generative AI genre mapping | [GitHub](https://github.com/harshit-tiwari-codebase/emotify) |
 </details>
 
 ---
